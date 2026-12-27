@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epix Ocean — Interactive demo</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#06151b;
+ --panel:#0b222b;
+ --line:#1d414c;
+ --text:#e8f1f5;
+ --muted:#a5bec6;
+ --accent:#00e5d4;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:radial-gradient(circle at 20% 0,#0d303b,var(--bg) 55%);
+ color:var(--text);
+ font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+header,main,footer{max-width:1240px;margin:auto;padding:20px 24px}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:16px;
+ flex-wrap:wrap;
+ border-bottom:1px solid var(--line);
+}
+h1{margin:0;font-size:28px}header p{margin:3px 0 0;color:var(--muted)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+a{color:var(--accent)}
+button,select,input{font:inherit}
+button,select{
+ background:#102f39;
+ color:var(--text);
+ border:1px solid #315763;
+ border-radius:8px;
+ padding:8px 11px;
+ cursor:pointer;
+}
+button[aria-pressed=true]{
+ background:var(--accent);
+ color:#032025;
+ border-color:var(--accent);
+ font-weight:650;
+}
+button:focus-visible,select:focus-visible,input:focus-visible{
+ outline:3px solid #ff9b3d;
+ outline-offset:2px;
+}
+main{
+ display:grid;
+ grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);
+ gap:24px;
+ align-items:start;
+}
+.visual{position:sticky;top:20px}
+.stage{
+ position:relative;
+ width:100%;
+ aspect-ratio:4/3;
+ overflow:hidden;
+ border-radius:16px;
+ background:#000;
+ border:1px solid var(--line);
+}
+.stage img{display:block;width:100%;height:100%}
+canvas{
+ position:absolute;
+ left:35.07%;
+ top:26.74%;
+ width:31.08%;
+ aspect-ratio:1;
+ border-radius:50%;
+ touch-action:manipulation;
+ user-select:none;
+}
+.stage.plain{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(circle,#15313a,#061016);
+}
+.stage.plain img{display:none}
+.stage.plain canvas{
+ position:static;
+ width:auto;
+ height:88%;
+ box-shadow:0 0 0 12px #202629,0 0 0 15px #596267;
+}
+figure{margin:0}figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:20px;
+ display:grid;
+ gap:16px;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+select{width:100%;color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rangehead{display:flex;justify-content:space-between;gap:8px;color:var(--text)}
+.check{display:flex;align-items:center;gap:10px;color:var(--text)}
+hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
+#message{min-height:24px;color:var(--accent);font-size:14px}
+footer{padding-top:0;color:var(--muted);font-size:14px}
+@media(max-width:850px){
+ main{grid-template-columns:1fr}
+ .visual{position:static}
+ header,main,footer{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Epix Ocean</h1><p data-t="subtitle"></p></div>
+<nav id="uiLang" aria-label="Language"></nav>
+</header>
+<main>
+<section class="visual">
+<div class="toolbar">
+<button id="mainMode" data-t="main"></button>
+<button id="aodMode" data-t="aod"></button>
+<button id="view"></button>
+</div>
+<figure>
+<div class="stage" id="stage">
+<img src="assets/wrist.jpg" alt="">
+<canvas id="watch" aria-label="Epix Ocean"></canvas>
+</div>
+<figcaption data-t="caption"></figcaption>
+</figure>
+<p id="message" aria-live="polite"></p>
+</section>
+<section class="panel">
+<div class="grid">
+<label><span data-t="watchLang"></span><select id="lang">
+<option value="eng">English</option><option value="rus">Русский</option>
+<option value="deu">Deutsch</option><option value="fre">Français</option>
+<option value="spa">Español</option><option value="ita">Italiano</option>
+<option value="por">Português</option>
+</select></label>
+<label><span data-t="units"></span><select id="units">
+<option value="metric"></option><option value="us"></option><option value="uk"></option>
+</select></label>
+<label><span data-t="size"></span><select id="size">
+<option value="390">epix Pro (Gen 2) 42 mm — 390 × 390</option>
+<option value="416">epix (Gen 2) / epix Pro 47 mm — 416 × 416</option>
+<option value="454">epix Pro (Gen 2) 51 mm — 454 × 454</option>
+</select></label>
+<label><span data-t="time"></span><select id="time">
+<option value="24">24 h</option><option value="12">12 h</option>
+</select></label>
+</div>
+<hr>
+<label><span class="rangehead">
+<span data-t="wind"></span><output id="windOut"></output></span>
+<input type="range" id="wind" min="0" max="35" step="1"></label>
+<label><span class="rangehead">
+<span data-t="direction"></span><output id="bearingOut"></output></span>
+<input type="range" id="bearing" min="0" max="359" step="1"></label>
+<div class="grid">
+<label><span data-t="weather"></span><select id="weather">
+<option value="clear"></option><option value="partly"></option><option value="cloudy"></option>
+<option value="rain"></option><option value="snow"></option><option value="storm"></option>
+</select></label>
+<label><span class="rangehead">
+<span data-t="temp"></span><output id="tempOut"></output></span>
+<input type="range" id="temp" min="-20" max="45" step="1"></label>
+<label><span class="rangehead">
+<span data-t="pressure"></span><output id="pressureOut"></output></span>
+<input type="range" id="pressure" min="720" max="790" step="1"></label>
+<label><span data-t="trend"></span><select id="trend">
+<option value="-3"></option><option value="0"></option><option value="3"></option>
+</select></label>
+<label><span class="rangehead">
+<span data-t="battery"></span><output id="batteryOut"></output></span>
+<input type="range" id="battery" min="0" max="100" step="1"></label>
+<label><span class="rangehead">
+<span data-t="heart"></span><output id="heartOut"></output></span>
+<input type="range" id="heart" min="40" max="200" step="1"></label>
+</div>
+<hr>
+<div class="grid">
+<button id="notify" data-t="notify"></button>
+<button id="clearNotify" data-t="clearNotify"></button>
+</div>
+<label class="check"><input type="checkbox" id="missing"><span data-t="missing"></span></label>
+<button id="reset" data-t="reset"></button>
+</section>
+</main>
+<footer>
+<a href="https://github.com/steael-tech/EpixOcean" data-t="back"></a>
+<p data-t="author"></p>
+</footer>
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

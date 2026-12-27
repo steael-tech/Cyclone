@@ -1,0 +1,10 @@
+*.der
+*.pem
+*.key
+*.prg
+*.iq
+bin/
+backups/
+__pycache__/
+*.pyc
+hardcode_audit_report.json

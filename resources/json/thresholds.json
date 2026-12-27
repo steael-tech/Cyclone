@@ -1,0 +1,107 @@
+{
+  "wind": [
+    {
+      "max": 3,
+      "color": "turquoise"
+    },
+    {
+      "max": 9,
+      "color": "yellow"
+    },
+    {
+      "max": 25,
+      "color": "windOrange"
+    }
+  ],
+  "windStormColor": "storm",
+  "pressure": {
+    "paPerMmHg": 133.322,
+    "minValidPa": 50000,
+    "maxValidPa": 120000,
+    "historyHours": 6,
+    "maxSamples": 18,
+    "states": {
+      "up": {
+        "direction": 1,
+        "color": "orange",
+        "fillColor": "chartFillUp"
+      },
+      "down": {
+        "direction": -1,
+        "color": "red",
+        "fillColor": "chartFillDown"
+      },
+      "flat": {
+        "direction": 0,
+        "color": "turquoise",
+        "fillColor": "chartFillFlat"
+      },
+      "unknown": {
+        "direction": 0,
+        "color": "label",
+        "fillColor": "chartFillUnknown"
+      }
+    }
+  },
+  "battery": {
+    "minPercent": 0,
+    "maxPercent": 100,
+    "levels": [
+      {
+        "max": 20,
+        "color": "batteryLow",
+        "gradient": false
+      },
+      {
+        "max": 50,
+        "color": "batteryMed",
+        "gradient": false
+      },
+      {
+        "max": 100,
+        "color": "battery",
+        "gradient": true
+      }
+    ]
+  },
+  "heartRate": {
+    "minValid": 1,
+    "maxValid": 254,
+    "historySamples": 1
+  },
+  "time": {
+    "secondsPerMinute": 60,
+    "hoursHalfDay": 12,
+    "degreesFullCircle": 360,
+    "degreesQuarter": 90
+  },
+  "windMissingColor": "label",
+  "windRimMinSpeed": 9,
+  "notifications": {
+    "maxDisplay": 99,
+    "storageKey": "notificationState"
+  },
+  "formats": {
+    "twoDigits": "%02d",
+    "integer": "%d"
+  },
+  "colorEncoding": {
+    "base": 16,
+    "redShift": 16,
+    "greenShift": 8,
+    "mask": 255
+  },
+  "units": {
+    "property": "unitSystem",
+    "auto": 0,
+    "us": 1,
+    "uk": 2,
+    "metric": 3,
+    "fahrenheitScale": 1.8,
+    "fahrenheitOffset": 32,
+    "mphPerMs": 2.2369362921,
+    "paPerInHg": 3386.389,
+    "paPerHpa": 100,
+    "inHgScale": 100
+  }
+}

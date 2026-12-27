@@ -1,0 +1,6 @@
+<resources>
+    <jsonData id="ThemeConfig" filename="theme.json"/>
+    <jsonData id="LayoutConfig" filename="layout.json"/>
+    <jsonData id="ThresholdsConfig" filename="thresholds.json"/>
+    <jsonData id="IconsConfig" filename="icons.json"/>
+</resources>

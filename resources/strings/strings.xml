@@ -1,0 +1,36 @@
+<strings>
+    <string id="AppName" translatable="false">Epix Ocean</string>
+    <string id="UnitMs">m/s</string>
+    <string id="DegreeSign" translatable="false">°</string>
+    <string id="PercentSign" translatable="false">%</string>
+    <string id="NoData" translatable="false">--</string>
+    <string id="TrendPrefix">6h</string>
+    <string id="CardinalN">N</string>
+    <string id="CardinalE">E</string>
+    <string id="CardinalS">S</string>
+    <string id="CardinalW">W</string>
+    <string id="AodSep" translatable="false"> · </string>
+    <string id="PlusSign" translatable="false">+</string>
+    <string id="Space" translatable="false"> </string>
+    <string id="Colon" translatable="false">:</string>
+    <string id="Dot" translatable="false">.</string>
+    <string id="LaunchUnavailable">Unable to open this section.</string>
+    <string id="Overflow" translatable="false">99+</string>
+    <string id="WeekdaySunday">SU</string>
+    <string id="WeekdayMonday">MO</string>
+    <string id="WeekdayTuesday">TU</string>
+    <string id="WeekdayWednesday">WE</string>
+    <string id="WeekdayThursday">TH</string>
+    <string id="WeekdayFriday">FR</string>
+    <string id="WeekdaySaturday">SA</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">Units of measure</string>
+    <string id="UnitsPrompt" scope="settings">Choose the units displayed on the watch face</string>
+    <string id="UnitsAuto" scope="settings">Automatic (watch settings)</string>
+    <string id="UnitsUs" scope="settings">United States (°F, mph, inHg)</string>
+    <string id="UnitsUk" scope="settings">United Kingdom (°C, mph, hPa)</string>
+    <string id="UnitsMetric" scope="settings">Metric (°C, m/s, mmHg)</string>
+    <string id="MinusSign" translatable="false">-</string>
+    <string id="CardinalFontAlternate">0</string>
+    <string id="WeekdayFontAlternate">0</string>
+</strings>

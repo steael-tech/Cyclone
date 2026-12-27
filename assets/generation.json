@@ -1,0 +1,153 @@
+{
+  "fonts": {
+    "referenceSize": 416,
+    "definitions": {
+      "time": {
+        "file": "font_time",
+        "family": "Barlow Semi Condensed/BarlowSemiCondensed-Bold.ttf",
+        "size": 110,
+        "chars": "0123456789:"
+      },
+      "sec": {
+        "file": "font_sec",
+        "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
+        "size": 44,
+        "chars": "0123456789",
+        "bold": false,
+        "advanceFamily": "Barlow Semi Condensed/BarlowSemiCondensed-Bold.ttf"
+      },
+      "lg": {
+        "file": "font_metric_lg",
+        "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
+        "size": 48,
+        "chars": "0123456789+-°.",
+        "bold": false
+      },
+      "md": {
+        "file": "font_metric_md",
+        "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
+        "size": 30,
+        "chars": "0123456789.%-+°",
+        "bold": false
+      },
+      "sm": {
+        "file": "font_label_sm",
+        "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
+        "size": 27,
+        "chars": "0123456789.%-+° /msbpHgh:-",
+        "weight": 400,
+        "bold": false,
+        "localizedStringPrefixes": [
+          "UnitMs",
+          "TrendPrefix",
+          "UnitMph"
+        ]
+      },
+      "cardinal": {
+        "file": "font_cardinal",
+        "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
+        "size": 31,
+        "chars": "NESW",
+        "bold": false,
+        "localizedStringPrefixes": [
+          "Cardinal"
+        ]
+      },
+      "aodTime": {
+        "file": "font_aod_time",
+        "family": "Barlow Condensed/BarlowCondensed-Bold.ttf",
+        "size": 220,
+        "chars": "0123456789:"
+      },
+      "aodInfo": {
+        "file": "font_aod_info",
+        "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
+        "size": 38,
+        "chars": "0123456789.- ·",
+        "bold": false
+      },
+      "aodTimeMedium": {
+        "file": "font_aod_time_medium",
+        "family": "Barlow Condensed/BarlowCondensed-Bold.ttf",
+        "size": 200,
+        "chars": "0123456789:"
+      },
+      "aodTimeWide": {
+        "file": "font_aod_time_wide",
+        "family": "Barlow Condensed/BarlowCondensed-Bold.ttf",
+        "size": 180,
+        "chars": "0123456789:"
+      },
+      "aodTimeWidest": {
+        "file": "font_aod_time_widest",
+        "family": "Barlow Condensed/BarlowCondensed-Bold.ttf",
+        "size": 165,
+        "chars": "0123456789:"
+      },
+      "weekday": {
+        "file": "font_weekday",
+        "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
+        "size": 40,
+        "weight": 500,
+        "bold": false,
+        "chars": "",
+        "localizedStringPrefixes": [
+          "Weekday"
+        ]
+      }
+    },
+    "atlasWidth": 512,
+    "padding": 2,
+    "localized": {
+      "rus": {
+        "cardinal": {
+          "id": "FontCardinalRus",
+          "file": "font_cardinal_rus",
+          "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
+          "size": 31,
+          "chars": "",
+          "localizedStringPrefixes": [
+            "Cardinal"
+          ],
+          "weight": 400,
+          "bold": false
+        }
+      },
+      "por": {
+        "weekday": {
+          "id": "FontWeekdayPor",
+          "file": "font_weekday_por",
+          "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
+          "size": 27,
+          "chars": "",
+          "localizedStringPrefixes": [
+            "Weekday"
+          ],
+          "weight": 500,
+          "bold": false
+        }
+      }
+    },
+    "screens": [
+      {
+        "shape": "round",
+        "width": 390,
+        "height": 390
+      },
+      {
+        "shape": "round",
+        "width": 454,
+        "height": 454
+      }
+    ]
+  },
+  "logo": {
+    "mainWidth": 0.399038,
+    "aodWidth": 0.586538,
+    "wordRightRatio": 0.9500846023688664,
+    "strokeReduction": 0.0059,
+    "lettersTopRatio": 0.41,
+    "mainWordOnly": true
+  },
+  "outlineBands": 3
+}

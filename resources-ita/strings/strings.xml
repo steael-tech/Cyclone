@@ -1,0 +1,25 @@
+<strings>
+    <string id="UnitMs">m/s</string>
+    <string id="TrendPrefix">6h</string>
+    <string id="CardinalN">N</string>
+    <string id="CardinalE">E</string>
+    <string id="CardinalS">S</string>
+    <string id="CardinalW">O</string>
+    <string id="LaunchUnavailable">Impossibile aprire questa sezione.</string>
+    <string id="WeekdaySunday">DO</string>
+    <string id="WeekdayMonday">LU</string>
+    <string id="WeekdayTuesday">MA</string>
+    <string id="WeekdayWednesday">ME</string>
+    <string id="WeekdayThursday">GI</string>
+    <string id="WeekdayFriday">VE</string>
+    <string id="WeekdaySaturday">SA</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">Unità di misura</string>
+    <string id="UnitsPrompt" scope="settings">Scegli le unità visualizzate sul quadrante</string>
+    <string id="UnitsAuto" scope="settings">Automatico (impostazioni orologio)</string>
+    <string id="UnitsUs" scope="settings">Stati Uniti (°F, mph, inHg)</string>
+    <string id="UnitsUk" scope="settings">Regno Unito (°C, mph, hPa)</string>
+    <string id="UnitsMetric" scope="settings">Metrico (°C, m/s, mmHg)</string>
+    <string id="CardinalFontAlternate">0</string>
+    <string id="WeekdayFontAlternate">0</string>
+</strings>

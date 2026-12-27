@@ -1,0 +1,25 @@
+<strings>
+    <string id="UnitMs">м/с</string>
+    <string id="TrendPrefix">6ч</string>
+    <string id="CardinalN">С</string>
+    <string id="CardinalE">В</string>
+    <string id="CardinalS">Ю</string>
+    <string id="CardinalW">З</string>
+    <string id="LaunchUnavailable">Не удалось открыть этот раздел.</string>
+    <string id="WeekdaySunday">ВС</string>
+    <string id="WeekdayMonday">ПН</string>
+    <string id="WeekdayTuesday">ВТ</string>
+    <string id="WeekdayWednesday">СР</string>
+    <string id="WeekdayThursday">ЧТ</string>
+    <string id="WeekdayFriday">ПТ</string>
+    <string id="WeekdaySaturday">СБ</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">Единицы измерения</string>
+    <string id="UnitsPrompt" scope="settings">Выберите единицы измерения для циферблата</string>
+    <string id="UnitsAuto" scope="settings">Автоматически (настройки часов)</string>
+    <string id="UnitsUs" scope="settings">США (°F, миль/ч, дюймы рт. ст.)</string>
+    <string id="UnitsUk" scope="settings">Великобритания (°C, миль/ч, гПа)</string>
+    <string id="UnitsMetric" scope="settings">Метрические (°C, м/с, мм рт. ст.)</string>
+    <string id="CardinalFontAlternate">1</string>
+    <string id="WeekdayFontAlternate">0</string>
+</strings>

@@ -1,0 +1,92 @@
+{
+  "colors": {
+    "black": "000000",
+    "white": "FFFFFF",
+    "orange": "FF7A00",
+    "turquoise": "00E5D4",
+    "yellow": "FFD600",
+    "red": "FF2A3B",
+    "storm": "FF1744",
+    "windOrange": "FF7A00",
+    "ring": "0E3B4A",
+    "tick": "1B4654",
+    "tickMajor": "3E7484",
+    "cardinal": "7FA8B4",
+    "divider": "123846",
+    "label": "6C94A0",
+    "batteryTrack": "162A33",
+    "battery": "00E5D4",
+    "batteryLow": "FF1744",
+    "batteryMed": "FF7A00",
+    "cloud": "B8D8E0",
+    "cloudLight": "D8EDF2",
+    "cloudRain": "A8CCD6",
+    "cloudStorm": "8CAAB5",
+    "sun": "FFB830",
+    "rain": "00E5D4",
+    "aodWhite": "557782",
+    "aodOrange": "8A5220",
+    "aodLogo": "4E7480",
+    "aodInfo": "4A656E",
+    "secondsMarker": "FF7A00",
+    "secondsGlow": "FF4500",
+    "secondsCore": "FFD29D",
+    "colon": "4A7C8C",
+    "date": "7CECE4",
+    "wordmark": "E8F1F5",
+    "ocean1": "031117",
+    "ocean2": "061B24",
+    "ocean3": "092632",
+    "ocean4": "0B2E3C",
+    "chartFillUp": "472200",
+    "chartFillDown": "470C11",
+    "chartFillFlat": "00403B",
+    "chartFillUnknown": "123846",
+    "heart": "FF0000"
+  },
+  "background": {
+    "centerX": 0.5,
+    "centerY": 0.42788461538461536,
+    "circles": [
+      {
+        "radius": 0.42788461538461536,
+        "color": "ocean1"
+      },
+      {
+        "radius": 0.3269230769230769,
+        "color": "ocean2"
+      },
+      {
+        "radius": 0.22596153846153846,
+        "color": "ocean3"
+      },
+      {
+        "radius": 0.12980769230769232,
+        "color": "ocean4"
+      }
+    ]
+  },
+  "batteryGradient": {
+    "start": "orange",
+    "end": "turquoise",
+    "steps": 12
+  },
+  "dividerColors": [
+    "0A2530",
+    "0A2530",
+    "423421",
+    "3E3525",
+    "3A3729",
+    "36392D",
+    "323B30",
+    "2E3D34",
+    "293E38",
+    "25403C",
+    "21423F",
+    "1D4443",
+    "194647",
+    "15474B",
+    "0A2530",
+    "0A2530"
+  ]
+}

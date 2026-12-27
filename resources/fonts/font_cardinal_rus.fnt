@@ -1,0 +1,14 @@
+info face="RobotoCondensed-VariableFont_wght" size=31 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=22 base=22 scaleW=512 scaleH=26 pages=1 packed=0 alphaChnl=0 redChnl=4 greenChnl=4 blueChnl=4
+page id=0 file="font_cardinal_rus.png"
+chars count=10
+char id=78 x=2 y=2 width=15 height=22 xoffset=2 yoffset=0 xadvance=19 page=0 chnl=15
+char id=69 x=19 y=2 width=13 height=22 xoffset=2 yoffset=0 xadvance=15 page=0 chnl=15
+char id=83 x=34 y=2 width=14 height=22 xoffset=1 yoffset=0 xadvance=16 page=0 chnl=15
+char id=87 x=50 y=2 width=22 height=22 xoffset=1 yoffset=0 xadvance=24 page=0 chnl=15
+char id=48 x=74 y=2 width=13 height=22 xoffset=1 yoffset=0 xadvance=15 page=0 chnl=15
+char id=1057 x=89 y=2 width=16 height=22 xoffset=1 yoffset=0 xadvance=18 page=0 chnl=15
+char id=1042 x=107 y=2 width=14 height=22 xoffset=2 yoffset=0 xadvance=17 page=0 chnl=15
+char id=1070 x=123 y=2 width=21 height=22 xoffset=2 yoffset=0 xadvance=24 page=0 chnl=15
+char id=1047 x=146 y=2 width=14 height=22 xoffset=1 yoffset=0 xadvance=16 page=0 chnl=15
+char id=49 x=162 y=2 width=8 height=22 xoffset=2 yoffset=0 xadvance=15 page=0 chnl=15

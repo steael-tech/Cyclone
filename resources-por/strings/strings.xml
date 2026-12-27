@@ -1,0 +1,25 @@
+<strings>
+    <string id="UnitMs">m/s</string>
+    <string id="TrendPrefix">6h</string>
+    <string id="CardinalN">N</string>
+    <string id="CardinalE">L</string>
+    <string id="CardinalS">S</string>
+    <string id="CardinalW">O</string>
+    <string id="LaunchUnavailable">Não foi possível abrir esta seção.</string>
+    <string id="WeekdaySunday">DOM</string>
+    <string id="WeekdayMonday">SEG</string>
+    <string id="WeekdayTuesday">TER</string>
+    <string id="WeekdayWednesday">QUA</string>
+    <string id="WeekdayThursday">QUI</string>
+    <string id="WeekdayFriday">SEX</string>
+    <string id="WeekdaySaturday">SÁB</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">Unidades de medida</string>
+    <string id="UnitsPrompt" scope="settings">Escolha as unidades exibidas no mostrador</string>
+    <string id="UnitsAuto" scope="settings">Automático (configurações do relógio)</string>
+    <string id="UnitsUs" scope="settings">Estados Unidos (°F, mph, inHg)</string>
+    <string id="UnitsUk" scope="settings">Reino Unido (°C, mph, hPa)</string>
+    <string id="UnitsMetric" scope="settings">Métrico (°C, m/s, mmHg)</string>
+    <string id="WeekdayFontAlternate">1</string>
+    <string id="CardinalFontAlternate">0</string>
+</strings>
