@@ -5,7 +5,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 KEY_PATH="$PROJECT_DIR/developer_key.der"
 JUNGLE_PATH="$PROJECT_DIR/monkey.jungle"
 MANIFEST_PATH="$PROJECT_DIR/manifest.xml"
-OUT_PATH="$PROJECT_DIR/bin/EpixOcean.prg"
+OUT_PATH="$PROJECT_DIR/bin/Cyclone.prg"
 
 DEVICE="${1:-}"
 if [ -z "$DEVICE" ]; then

@@ -1,13 +1,15 @@
 
 (function () {
-  const D = window.EPIX_DATA, L = D.layout, T = D.thresholds, C = D.theme.colors;
+  const D = window.CYCLONE_DATA, L = D.layout, T = D.thresholds, C = D.theme.colors;
+  const CFG = D.demo, F = CFG.format, CV = CFG.canvas;
+  const FULL = T.time.degreesFullCircle, QUARTER = T.time.degreesQuarter;
+  const HALF_CIRCLE = FULL / 2;
   const images = {};
   const cache = new Map();
 
   function load() {
     const paths = new Set();
     for (const s of Object.values(D.screens)) {
-      paths.add(s.main); paths.add(s.aod);
       for (const f of Object.values(s.fonts)) paths.add(f.image);
     }
     return Promise.all([...paths].map(path => new Promise((resolve, reject) => {
@@ -18,22 +20,22 @@
     })));
   }
 
-  const col = name => '#' + (C[name] || name);
-  const two = n => String(n).padStart(2, '0');
+  const col = name => F.colorPrefix + (C[name] || name);
+  const two = n => String(n).padStart(CFG.dateTimeDigits, F.padding);
   const round = n => Math.sign(n) * Math.round(Math.abs(n));
 
   function render(canvas, state, now = new Date()) {
     const S = Number(state.size), screen = D.screens[String(S)];
     if (canvas.width !== S) { canvas.width = S; canvas.height = S; }
-    const ctx = canvas.getContext('2d');
-    const str = D.strings[state.lang] || D.strings.eng;
+    const ctx = canvas.getContext(CV.context);
+    const str = D.strings[state.lang] || D.strings[CFG.defaultWatchLanguage];
     const c = S / 2;
     const p = v => Math.round(v * S);
     const X = (a, b) => p(L[a][b]);
     const rect = a => a.map(p);
     const fonts = screen.fonts;
     function font(name) {
-      const key = name + '_' + state.lang;
+      const key = name + F.fontSeparator + state.lang;
       return fonts[key] || fonts[name];
     }
     function width(text, name) {
@@ -43,21 +45,21 @@
     function tinted(path, color) {
       const key = path + color;
       if (!cache.has(key)) {
-        const im = images[path], cv = document.createElement('canvas');
+        const im = images[path], cv = document.createElement(CV.element);
         cv.width = im.width; cv.height = im.height;
-        const g = cv.getContext('2d');
+        const g = cv.getContext(CV.context);
         g.drawImage(im, 0, 0);
-        g.globalCompositeOperation = 'source-in';
+        g.globalCompositeOperation = CV.composite;
         g.fillStyle = color;
         g.fillRect(0, 0, cv.width, cv.height);
         cache.set(key, cv);
       }
       return cache.get(key);
     }
-    function text(x, y, name, value, color, align = 'left') {
+    function text(x, y, name, value, color, align = CV.left) {
       const f = font(name), atlas = tinted(f.image, col(color));
       let cursor = x;
-      if (align === 'center') cursor -= Math.trunc(width(value, name) / 2);
+      if (align === CV.center) cursor -= Math.trunc(width(value, name) / 2);
       const top = y - Math.trunc(f.lineHeight / 2);
       for (const ch of value) {
         const g = f.chars[ch];
@@ -69,7 +71,7 @@
         cursor += g.xadvance;
       }
     }
-    const center = (x, y, name, value, color) => text(x, y, name, value, color, 'center');
+    const center = (x, y, name, value, color) => text(x, y, name, value, color, CV.center);
     function ink(color) { ctx.fillStyle = ctx.strokeStyle = col(color); }
     function pen(a, b) { ctx.lineWidth = Math.max(1, p(L[a][b])); }
     function circle(x, y, r, fill = true) {
@@ -84,29 +86,49 @@
       points.forEach((pt, i) => i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]));
       ctx.closePath(); ctx.fill();
     }
-    const angle = deg => (deg - 90) * Math.PI / 180;
+    const angle = deg => (deg - QUARTER) * Math.PI / HALF_CIRCLE;
     const polar = (a, r) => [c + Math.round(Math.cos(a) * r), c + Math.round(Math.sin(a) * r)];
 
     const missing = str.NoData;
-    const date = two(now.getDate()) + '.' + two(now.getMonth() + 1);
+    const date = two(now.getDate()) + str.Dot + two(now.getMonth() + 1);
     let hour = now.getHours();
     let hours = two(hour);
-    if (!state.h24) { hour %= 12; hours = String(hour || 12); }
+    if (!state.h24) {
+      hour %= T.time.hoursHalfDay;
+      hours = String(hour || T.time.hoursHalfDay);
+    }
     const minutes = two(now.getMinutes()), seconds = two(now.getSeconds());
 
-    function pressure(v, signed = false) {
-      let value = v, scale = 1;
+    function pressureScale() {
+      return state.units === 'us' ? T.units.inHgScale : 1;
+    }
+
+    function roundedPressure(v) {
+      let value = v;
       if (state.units === 'us') {
         value = v * T.pressure.paPerMmHg / T.units.paPerInHg;
-        scale = T.units.inHgScale;
       } else if (state.units === 'uk') {
         value = v * T.pressure.paPerMmHg / T.units.paPerHpa;
       }
-      const scaled = round(value * scale), abs = Math.abs(scaled);
+      return round(value * pressureScale());
+    }
+
+    function pressure(v, signed = false) {
+      const scale = pressureScale();
+      const scaled = roundedPressure(v), abs = Math.abs(scaled);
       let result = String(Math.trunc(abs / scale));
-      if (scale > 1) result += '.' + two(abs % scale);
-      if (scaled < 0) return '-' + result;
-      return (signed && scaled > 0 ? '+' : '') + result;
+      if (scale > 1) result += str.Dot + two(abs % scale);
+      if (scaled < 0) return str.MinusSign + result;
+      return (signed && scaled > 0 ? str.PlusSign : F.empty) + result;
+    }
+
+    function pressureState(delta) {
+      const states = T.pressure.states;
+      if (delta === null) return states.unknown;
+      const scaled = roundedPressure(delta);
+      if (scaled > 0) return states.up;
+      if (scaled < 0) return states.down;
+      return states.flat;
     }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -114,21 +136,21 @@
     ctx.save();
     ctx.beginPath(); ctx.arc(c, c, c, 0, Math.PI * 2); ctx.clip();
     ink('black'); ctx.fillRect(0, 0, S, S);
-    ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+    ctx.lineCap = CV.lineCap; ctx.lineJoin = CV.lineJoin;
 
-    function logo(mode, x, y) {
-      const im = images[screen[mode]];
-      ctx.drawImage(im, x - Math.trunc(im.width / 2), y - Math.trunc(im.height / 2));
+    function caption(mode, x, offsetY) {
+      const m = L.caption[mode];
+      center(x, p(m.y) + offsetY, m.bitmapFont, str.DefaultCaption, m.color);
     }
 
     if (state.aod) {
       const shifts = L.aod.shiftOffsets, sh = shifts[now.getMinutes() % shifts.length];
       const ox = p(sh[0]), oy = p(sh[1]);
-      const value = hours + ':' + minutes;
+      const value = hours + str.Colon + minutes;
       let tf = 'aodTime';
       for (const candidate of L.aod.timeFonts) {
         tf = candidate;
-        const w = width(hours, tf) + width(':', tf) + width(minutes, tf);
+        const w = width(hours, tf) + width(str.Colon, tf) + width(minutes, tf);
         let cursor = c + ox - Math.trunc(w / 2);
         const cy = X('aod', 'timeY') + oy;
         let fits = true;
@@ -142,12 +164,12 @@
         }
         if (fits) break;
       }
-      const hw = width(hours, tf), cw = width(':', tf), mw = width(minutes, tf);
+      const hw = width(hours, tf), cw = width(str.Colon, tf), mw = width(minutes, tf);
       const total = hw + cw + mw, start = c + ox - Math.trunc(total / 2);
       const ty = X('aod', 'timeY') + oy;
-      logo('aod', start + Math.trunc(total / 2), X('logo', 'aodY') + oy);
+      caption('aod', c + ox, oy);
       text(start, ty, tf, hours, 'aodWhite');
-      text(start + hw, ty, tf, ':', 'aodWhite');
+      text(start + hw, ty, tf, str.Colon, 'aodWhite');
       text(start + hw + cw, ty, tf, minutes, 'aodOrange');
       const summary = date + str.AodSep + (state.missing ? missing : state.heart)
         + str.AodSep + (state.missing ? missing : pressure(state.pressure));
@@ -165,13 +187,13 @@
     ink('ring'); pen('common', 'line'); circle(c, c, p(R.innerRadius), false);
     const bearing = state.missing ? null : state.bearing;
     for (let i = 0; i < R.tickCount; i++) {
-      const deg = i * 360 / R.tickCount;
-      let dist = deg % 90;
-      if (dist > 45) dist = 90 - dist;
+      const deg = i * FULL / R.tickCount;
+      let dist = deg % QUARTER;
+      if (dist > QUARTER / 2) dist = QUARTER - dist;
       if (dist < R.cardinalClearanceDeg) continue;
       if (bearing !== null) {
         let wd = Math.abs(deg - bearing);
-        if (wd > 180) wd = 360 - wd;
+        if (wd > HALF_CIRCLE) wd = FULL - wd;
         if (wd < R.windTickClearanceDeg) continue;
       }
       const major = i % R.majorEvery === 0, a = angle(deg);
@@ -179,9 +201,9 @@
       pen('ring', major ? 'majorWidth' : 'tickWidth');
       line(...polar(a, p(major ? R.tickMajorInner : R.tickInner)), ...polar(a, p(R.tickOuter)));
     }
-    const cardIds = ['CardinalN', 'CardinalE', 'CardinalS', 'CardinalW'];
+    const cardIds = CFG.cardinals;
     cardIds.forEach((id, i) => {
-      center(...polar(angle(i * 90), p(R.cardinalRadius)), 'cardinal', str[id],
+      center(...polar(angle(i * QUARTER), p(R.cardinalRadius)), 'cardinal', str[id],
         i === 0 ? 'orange' : 'cardinal');
     });
 
@@ -206,7 +228,7 @@
         pts.forEach((pt, i) => line(...pt, ...pts[(i + 1) % pts.length]));
       }
     }
-    const sa = angle(now.getSeconds() / 60 * 360);
+    const sa = angle(now.getSeconds() / T.time.secondsPerMinute * FULL);
     for (const layer of R.secondsMarkerLayers) {
       ink(layer.color); circle(...polar(sa, p(R.secondsRadius)), p(layer.radius));
     }
@@ -214,7 +236,7 @@
     const row = X('status', 'rowY');
     const b = rect(L.status.battery), t = rect(L.status.terminal);
     ink('batteryTrack'); ctx.fillRect(...b); ctx.fillRect(...t);
-    let batteryText = missing, batteryColor = 'label';
+    let batteryText = missing, batteryColor = T.battery.missingColor;
     if (!state.missing) {
       const pct = state.battery;
       batteryText = String(pct);
@@ -228,12 +250,13 @@
           let end = Math.trunc((i + 1) * b[2] / G.steps);
           if (start >= fillW) break;
           end = Math.min(end, fillW);
-          const rgb = [0, 2, 4].map(j => {
-            const a = parseInt(C[G.start].substr(j, 2), 16);
-            const z = parseInt(C[G.end].substr(j, 2), 16);
+          const hexDigits = T.colorEncoding.mask.toString(T.colorEncoding.base).length;
+          const rgb = [0, hexDigits, hexDigits * 2].map(j => {
+            const a = parseInt(C[G.start].slice(j, j + hexDigits), T.colorEncoding.base);
+            const z = parseInt(C[G.end].slice(j, j + hexDigits), T.colorEncoding.base);
             return Math.round(a + (z - a) * i / (G.steps - 1));
           });
-          ctx.fillStyle = 'rgb(' + rgb.join(',') + ')';
+          ctx.fillStyle = F.rgb.start + rgb.join(F.rgb.separator) + F.rgb.end;
           if (end > start) ctx.fillRect(b[0] + start, b[1], end - start, b[3]);
         }
       } else if (fillW > 0) {
@@ -243,18 +266,19 @@
     ink(batteryColor); pen('status', 'batteryBorder');
     ctx.strokeRect(b[0], b[1], b[2] - 1, b[3] - 1);
     ctx.fillRect(...t);
-    text(b[0] + b[2] + X('status', 'batteryGap'), row, 'md', batteryText + '%', batteryColor);
+    text(b[0] + b[2] + X('status', 'batteryGap'), row, 'md', batteryText + str.PercentSign,
+      batteryColor);
     ink('divider'); pen('common', 'line');
     const sepX = X('status', 'separatorX'), sepH = X('status', 'separatorHalf');
     line(sepX, row - sepH, sepX, row + sepH);
     text(X('status', 'dateX'), row, 'md', date, 'date');
 
-    const hw = width(hours, 'time'), cw = width(':', 'time'), mw = width(minutes, 'time');
+    const hw = width(hours, 'time'), cw = width(str.Colon, 'time'), mw = width(minutes, 'time');
     const sw = width(seconds, 'sec'), gap = X('time', 'secondsGap');
     const start = c - Math.trunc((hw + cw + mw + gap + sw) / 2), ty = X('time', 'y');
-    logo('main', c, X('logo', 'mainY'));
+    caption('main', c, 0);
     text(start, ty, 'time', hours, 'white');
-    text(start + hw, ty, 'time', ':', 'colon');
+    text(start + hw, ty, 'time', str.Colon, 'colon');
     const mx = start + hw + cw;
     text(mx, ty, 'time', minutes, 'orange');
     const inset = X('time', 'accentInset');
@@ -262,19 +286,23 @@
     ctx.fillRect(mx + inset, X('time', 'accentY'), mw - inset - inset, X('time', 'accentHeight'));
     const sx = start + hw + cw + mw + gap;
     text(sx, ty + X('time', 'secondsOffsetY'), 'sec', seconds, 'turquoise');
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const days = CFG.weekdays;
     center(sx + Math.trunc(sw / 2), X('weekday', 'y'), 'weekday',
-      str['Weekday' + days[now.getDay()]], L.weekday.color);
+      str[F.weekdayPrefix + days[now.getDay()]], L.weekday.color);
 
     const K = L.columns;
     const left = p(K.dividerLeft), dw = p(K.dividerWidth), dy = p(K.dividerY);
+    pen('common', 'line');
+    ctx.lineCap = CV.lineCap;
+    ctx.lineJoin = CV.lineJoin;
     D.theme.dividerColors.forEach((color, i, arr) => {
       ink(color);
       const startX = left + Math.trunc(i * dw / arr.length);
       const endX = left + Math.trunc((i + 1) * dw / arr.length);
       ctx.fillRect(startX, dy, endX - startX, p(L.common.line));
     });
-    ink('divider');
+    ink('divider'); pen('common', 'line');
+    ctx.lineCap = CV.lineCap; ctx.lineJoin = CV.lineJoin;
     for (const vx of K.verticalX) line(p(vx), p(K.verticalTop), p(vx), p(K.verticalBottom));
 
     function icon(name, x, y, scale) {
@@ -308,10 +336,11 @@
     if (!state.missing) {
       icon(state.weather, wx, X('weather', 'iconY'), X('weather', 'iconSize'));
       if (state.units === 'us') {
-        tempText = round(state.temp * T.units.fahrenheitScale + T.units.fahrenheitOffset) + '°';
+        tempText = round(state.temp * T.units.fahrenheitScale + T.units.fahrenheitOffset)
+          + str.DegreeSign;
       } else {
         const v = round(state.temp);
-        tempText = (v > 0 ? '+' : '') + v + '°';
+        tempText = (v > 0 ? str.PlusSign : '') + v + str.DegreeSign;
       }
     } else center(wx, X('weather', 'iconY'), 'sm', missing, 'label');
     const padding = p(K.padding);
@@ -321,7 +350,7 @@
 
     const unit = state.units === 'metric' ? str.UnitMs : str.UnitMph;
     const speed = state.units === 'metric' ? state.wind : state.wind * T.units.mphPerMs;
-    const windText = (state.missing ? missing : String(round(speed))) + ' ' + unit;
+    const windText = (state.missing ? missing : String(round(speed))) + str.Space + unit;
     const wy = X('weather', 'windY');
     if (!state.missing) {
       const dot = X('weather', 'dotRadius'), dotSpace = dot * 2 + X('weather', 'dotGap');
@@ -332,17 +361,15 @@
 
     const P = L.pressure, cx = p(P.x), hy = p(P.headerY), ah = p(P.arrowHalf);
     const delta = state.missing ? null : state.delta;
-    const ps = delta === null ? T.pressure.states.unknown
-      : delta > 0 ? T.pressure.states.up
-      : delta < 0 ? T.pressure.states.down : T.pressure.states.flat;
+    const ps = pressureState(delta);
     if (delta !== null) {
       const head = p(P.arrowHead);
       ink(ps.color); pen('pressure', 'arrowWidth');
-      if (delta > 0) {
+      if (ps.direction > 0) {
         line(cx, hy + ah, cx, hy - ah);
         line(cx - head, hy - ah + head, cx, hy - ah);
         line(cx + head, hy - ah + head, cx, hy - ah);
-      } else if (delta < 0) {
+      } else if (ps.direction < 0) {
         line(cx, hy - ah, cx, hy + ah);
         line(cx - head, hy + ah - head, cx, hy + ah);
         line(cx + head, hy + ah - head, cx, hy + ah);
@@ -363,8 +390,8 @@
     center(pressureX, p(P.valueY), pressureFont, pressureText, 'white');
     const chart = rect(P.chart);
     if (!state.missing) {
-      const samples = Array.from({length: 12}, (_, i) =>
-        state.pressure - state.delta + state.delta * i / 11);
+      const samples = Array.from({length: CFG.chartSamples}, (_, i) =>
+        state.pressure - state.delta + state.delta * i / (CFG.chartSamples - 1));
       let minV = Math.min(...samples), maxV = Math.max(...samples), span = maxV - minV;
       if (span < P.minSpan) { minV = (minV + maxV) / 2 - P.minSpan / 2; span = P.minSpan; }
       const pts = samples.map((v, i) => [
@@ -383,9 +410,9 @@
       line(chart[0], chart[1] + chart[3] / 2, chart[0] + chart[2], chart[1] + chart[3] / 2);
     }
     center(cx, p(P.deltaY), 'sm',
-      str.TrendPrefix + ' ' + (delta === null ? missing : pressure(delta, true)), ps.color);
+      str.TrendPrefix + str.Space + (delta === null ? missing : pressure(delta, true)), ps.color);
     ctx.restore();
   }
 
-  window.EpixDemo = {load, render};
+  window.CycloneDemo = {load, render};
 })();

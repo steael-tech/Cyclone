@@ -1,5 +1,5 @@
 <strings>
-    <string id="AppName" translatable="false">Epix Ocean</string>
+    <string id="AppName" translatable="false">Cyclone</string>
     <string id="UnitMs">m/s</string>
     <string id="DegreeSign" translatable="false">°</string>
     <string id="PercentSign" translatable="false">%</string>
@@ -33,4 +33,11 @@
     <string id="MinusSign" translatable="false">-</string>
     <string id="CardinalFontAlternate">0</string>
     <string id="WeekdayFontAlternate">0</string>
+    <string id="DefaultCaption" translatable="false">CYCLONE</string>
+    <string id="CaptionFontUnavailable" translatable="false">Caption font unavailable.</string>
+    <string id="CaptionTitle" scope="settings">Custom text</string>
+    <string id="CaptionPrompt" scope="settings">Any text. Leave empty to show CYCLONE.</string>
+    <string id="HideCaptionTitle" scope="settings">Hide text</string>
+    <string id="HideCaptionPrompt" scope="settings">Applies to the main and dimmed screens.</string>
+    <string id="LabelFontAlternate">0</string>
 </strings>

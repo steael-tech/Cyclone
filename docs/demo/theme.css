@@ -1,0 +1,19 @@
+:root {
+  color-scheme: dark;
+  --bg: #120d0a;
+  --panel: #1b1410;
+  --line: #3f2a1d;
+  --text: #f7efe8;
+  --muted: #c8b4a3;
+  --accent: #ff7a00;
+  --headerGlow: #361d0c;
+  --control: #261b13;
+  --controlBorder: #5c3d28;
+  --activeText: #180c04;
+  --focus: #ffb067;
+  --plainGlow: #351e0f;
+  --plainBackground: #100b08;
+  --bezelInner: #231c18;
+  --bezelOuter: #665548;
+  --black: #000;
+}

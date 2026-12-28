@@ -22,4 +22,9 @@
     <string id="UnitsMetric" scope="settings">Métrico (°C, m/s, mmHg)</string>
     <string id="CardinalFontAlternate">0</string>
     <string id="WeekdayFontAlternate">0</string>
+    <string id="CaptionTitle" scope="settings">Texto personalizado</string>
+    <string id="CaptionPrompt" scope="settings">Cualquier texto. Vacío: CYCLONE.</string>
+    <string id="HideCaptionTitle" scope="settings">Ocultar texto</string>
+    <string id="HideCaptionPrompt" scope="settings">Pantalla principal y pantalla atenuada.</string>
+    <string id="LabelFontAlternate">0</string>
 </strings>

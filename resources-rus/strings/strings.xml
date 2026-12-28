@@ -22,4 +22,9 @@
     <string id="UnitsMetric" scope="settings">Метрические (°C, м/с, мм рт. ст.)</string>
     <string id="CardinalFontAlternate">1</string>
     <string id="WeekdayFontAlternate">0</string>
+    <string id="CaptionTitle" scope="settings">Своя надпись</string>
+    <string id="CaptionPrompt" scope="settings">Любой текст. Пустое поле — CYCLONE.</string>
+    <string id="HideCaptionTitle" scope="settings">Скрыть надпись</string>
+    <string id="HideCaptionPrompt" scope="settings">Для основного и затемнённого экранов.</string>
+    <string id="LabelFontAlternate">0</string>
 </strings>

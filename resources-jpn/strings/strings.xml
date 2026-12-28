@@ -1,0 +1,30 @@
+<strings>
+    <string id="UnitMs">m/s</string>
+    <string id="TrendPrefix">6時間</string>
+    <string id="CardinalN">北</string>
+    <string id="CardinalE">東</string>
+    <string id="CardinalS">南</string>
+    <string id="CardinalW">西</string>
+    <string id="LaunchUnavailable">この画面を開けませんでした。</string>
+    <string id="WeekdaySunday">日</string>
+    <string id="WeekdayMonday">月</string>
+    <string id="WeekdayTuesday">火</string>
+    <string id="WeekdayWednesday">水</string>
+    <string id="WeekdayThursday">木</string>
+    <string id="WeekdayFriday">金</string>
+    <string id="WeekdaySaturday">土</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">測定単位</string>
+    <string id="UnitsPrompt" scope="settings">文字盤に表示する単位を選択してください</string>
+    <string id="UnitsAuto" scope="settings">自動（ウォッチの設定）</string>
+    <string id="UnitsUs" scope="settings">米国（°F、mph、inHg）</string>
+    <string id="UnitsUk" scope="settings">英国（°C、mph、hPa）</string>
+    <string id="UnitsMetric" scope="settings">メートル法（°C、m/s、mmHg）</string>
+    <string id="CaptionTitle" scope="settings">カスタムテキスト</string>
+    <string id="CaptionPrompt" scope="settings">任意のテキスト。空欄の場合はCYCLONEを表示します。</string>
+    <string id="HideCaptionTitle" scope="settings">テキストを非表示</string>
+    <string id="HideCaptionPrompt" scope="settings">メイン画面と常時表示画面の両方に適用されます。</string>
+    <string id="CardinalFontAlternate">2</string>
+    <string id="WeekdayFontAlternate">2</string>
+    <string id="LabelFontAlternate">1</string>
+</strings>

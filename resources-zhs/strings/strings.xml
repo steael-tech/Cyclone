@@ -1,0 +1,30 @@
+<strings>
+    <string id="UnitMs">m/s</string>
+    <string id="TrendPrefix">6小时</string>
+    <string id="CardinalN">北</string>
+    <string id="CardinalE">东</string>
+    <string id="CardinalS">南</string>
+    <string id="CardinalW">西</string>
+    <string id="LaunchUnavailable">无法打开此页面。</string>
+    <string id="WeekdaySunday">周日</string>
+    <string id="WeekdayMonday">周一</string>
+    <string id="WeekdayTuesday">周二</string>
+    <string id="WeekdayWednesday">周三</string>
+    <string id="WeekdayThursday">周四</string>
+    <string id="WeekdayFriday">周五</string>
+    <string id="WeekdaySaturday">周六</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">计量单位</string>
+    <string id="UnitsPrompt" scope="settings">选择表盘上显示的单位</string>
+    <string id="UnitsAuto" scope="settings">自动（手表设置）</string>
+    <string id="UnitsUs" scope="settings">美国（°F、mph、inHg）</string>
+    <string id="UnitsUk" scope="settings">英国（°C、mph、hPa）</string>
+    <string id="UnitsMetric" scope="settings">公制（°C、m/s、mmHg）</string>
+    <string id="CaptionTitle" scope="settings">自定义文字</string>
+    <string id="CaptionPrompt" scope="settings">可输入任意文字。留空则显示 CYCLONE。</string>
+    <string id="HideCaptionTitle" scope="settings">隐藏文字</string>
+    <string id="HideCaptionPrompt" scope="settings">适用于主屏幕和常亮屏幕。</string>
+    <string id="CardinalFontAlternate">4</string>
+    <string id="WeekdayFontAlternate">4</string>
+    <string id="LabelFontAlternate">3</string>
+</strings>

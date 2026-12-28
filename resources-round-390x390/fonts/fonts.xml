@@ -13,4 +13,15 @@
     <font id="FontWeekday" filename="font_weekday.fnt" antialias="true"/>
     <font id="FontCardinalRus" filename="font_cardinal_rus.fnt" antialias="true"/>
     <font id="FontWeekdayPor" filename="font_weekday_por.fnt" antialias="true"/>
+    <font id="FontCaptionMain" filename="font_caption_main.fnt" antialias="true"/>
+    <font id="FontCaptionAod" filename="font_caption_aod.fnt" antialias="true"/>
+    <font id="FontCardinalJpn" filename="font_cardinal_jpn.fnt" antialias="true"/>
+    <font id="FontWeekdayJpn" filename="font_weekday_jpn.fnt" antialias="true"/>
+    <font id="FontLabelSmJpn" filename="font_label_sm_jpn.fnt" antialias="true"/>
+    <font id="FontCardinalKor" filename="font_cardinal_kor.fnt" antialias="true"/>
+    <font id="FontWeekdayKor" filename="font_weekday_kor.fnt" antialias="true"/>
+    <font id="FontLabelSmKor" filename="font_label_sm_kor.fnt" antialias="true"/>
+    <font id="FontCardinalZhs" filename="font_cardinal_zhs.fnt" antialias="true"/>
+    <font id="FontWeekdayZhs" filename="font_weekday_zhs.fnt" antialias="true"/>
+    <font id="FontLabelSmZhs" filename="font_label_sm_zhs.fnt" antialias="true"/>
 </fonts>

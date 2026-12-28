@@ -45,6 +45,7 @@
   },
   "battery": {
     "minPercent": 0,
+    "missingColor": "label",
     "maxPercent": 100,
     "levels": [
       {

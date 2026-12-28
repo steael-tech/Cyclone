@@ -94,6 +94,22 @@
         "localizedStringPrefixes": [
           "Weekday"
         ]
+      },
+      "captionMain": {
+        "id": "FontCaptionMain",
+        "file": "font_caption_main",
+        "family": "CycloneWide-Bold.ttf",
+        "bold": true,
+        "captionMode": "main",
+        "defaultString": "DefaultCaption"
+      },
+      "captionAod": {
+        "id": "FontCaptionAod",
+        "file": "font_caption_aod",
+        "family": "CycloneWide-Bold.ttf",
+        "bold": true,
+        "captionMode": "aod",
+        "defaultString": "DefaultCaption"
       }
     },
     "atlasWidth": 512,
@@ -104,27 +120,117 @@
           "id": "FontCardinalRus",
           "file": "font_cardinal_rus",
           "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
-          "size": 31,
           "chars": "",
-          "localizedStringPrefixes": [
-            "Cardinal"
-          ],
-          "weight": 400,
-          "bold": false
+          "weight": 400
         }
       },
       "por": {
         "weekday": {
           "id": "FontWeekdayPor",
           "file": "font_weekday_por",
-          "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
-          "size": 27,
+          "size": 27
+        }
+      },
+      "jpn": {
+        "cardinal": {
+          "id": "FontCardinalJpn",
+          "file": "font_cardinal_jpn",
+          "size": 25,
           "chars": "",
-          "localizedStringPrefixes": [
-            "Weekday"
-          ],
-          "weight": 500,
-          "bold": false
+          "centerGlyphs": true,
+          "family": "NotoSansCJK-Regular.ttc",
+          "fontIndex": 0,
+          "atlasWidth": 128,
+          "localizedOnly": true
+        },
+        "weekday": {
+          "id": "FontWeekdayJpn",
+          "file": "font_weekday_jpn",
+          "size": 34,
+          "centerGlyphs": true,
+          "family": "NotoSansCJK-Regular.ttc",
+          "fontIndex": 0,
+          "atlasWidth": 256,
+          "localizedOnly": true
+        },
+        "sm": {
+          "id": "FontLabelSmJpn",
+          "file": "font_label_sm_jpn",
+          "fallback": {
+            "family": "NotoSansCJK-Regular.ttc",
+            "fontIndex": 0,
+            "size": 20
+          },
+          "atlasWidth": 512,
+          "localizedOnly": true
+        }
+      },
+      "kor": {
+        "cardinal": {
+          "id": "FontCardinalKor",
+          "file": "font_cardinal_kor",
+          "size": 25,
+          "chars": "",
+          "centerGlyphs": true,
+          "family": "NotoSansCJK-Regular.ttc",
+          "fontIndex": 1,
+          "atlasWidth": 128,
+          "localizedOnly": true
+        },
+        "weekday": {
+          "id": "FontWeekdayKor",
+          "file": "font_weekday_kor",
+          "size": 34,
+          "centerGlyphs": true,
+          "family": "NotoSansCJK-Regular.ttc",
+          "fontIndex": 1,
+          "atlasWidth": 256,
+          "localizedOnly": true
+        },
+        "sm": {
+          "id": "FontLabelSmKor",
+          "file": "font_label_sm_kor",
+          "fallback": {
+            "family": "NotoSansCJK-Regular.ttc",
+            "fontIndex": 1,
+            "size": 20
+          },
+          "atlasWidth": 512,
+          "localizedOnly": true
+        }
+      },
+      "zhs": {
+        "cardinal": {
+          "id": "FontCardinalZhs",
+          "file": "font_cardinal_zhs",
+          "size": 25,
+          "chars": "",
+          "centerGlyphs": true,
+          "family": "NotoSansCJK-Regular.ttc",
+          "fontIndex": 2,
+          "atlasWidth": 128,
+          "localizedOnly": true
+        },
+        "weekday": {
+          "id": "FontWeekdayZhs",
+          "file": "font_weekday_zhs",
+          "size": 26,
+          "centerGlyphs": true,
+          "family": "NotoSansCJK-Regular.ttc",
+          "fontIndex": 2,
+          "atlasWidth": 256,
+          "localizedOnly": true
+        },
+        "sm": {
+          "id": "FontLabelSmZhs",
+          "file": "font_label_sm_zhs",
+          "fallback": {
+            "family": "NotoSansCJK-Regular.ttc",
+            "fontIndex": 2,
+            "size": 20
+          },
+          "atlasWidth": 512,
+          "localizedOnly": true
         }
       }
     },
@@ -141,13 +247,10 @@
       }
     ]
   },
-  "logo": {
-    "mainWidth": 0.399038,
-    "aodWidth": 0.586538,
-    "wordRightRatio": 0.9500846023688664,
-    "strokeReduction": 0.0059,
-    "lettersTopRatio": 0.41,
-    "mainWordOnly": true
-  },
-  "outlineBands": 3
+  "outlineBands": 3,
+  "precision": {
+    "envelope": 5,
+    "outline": 4,
+    "scale": 6
+  }
 }

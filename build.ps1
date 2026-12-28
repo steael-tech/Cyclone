@@ -7,23 +7,18 @@ $ProjectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $KeyPath = Join-Path $ProjectDir "developer_key.der"
 $JunglePath = Join-Path $ProjectDir "monkey.jungle"
 $ManifestPath = Join-Path $ProjectDir "manifest.xml"
-$OutPath = Join-Path $ProjectDir "bin\EpixOcean.prg"
+$OutPath = Join-Path $ProjectDir "bin\Cyclone.prg"
 
-if (-not $Device) {
-    [xml]$manifest = Get-Content $ManifestPath
-    $ns = New-Object System.Xml.XmlNamespaceManager($manifest.NameTable)
-    $ns.AddNamespace("iq", "http://www.garmin.com/xml/connectiq")
-    $prodNode = $manifest.SelectSingleNode("//iq:products/iq:product", $ns)
-    if ($null -eq $prodNode -or -not $prodNode.id) {
-        throw "No target product found in manifest.xml and -Device was not specified."
-    }
-    $Device = $prodNode.id
-}
-
-[xml]$targetManifest = Get-Content $ManifestPath -Encoding UTF8
-$supported = @($targetManifest.SelectNodes("//*[local-name()='product']") | ForEach-Object {
+[xml]$manifest = Get-Content $ManifestPath -Encoding UTF8
+$supported = @($manifest.SelectNodes("//*[local-name()='product']") | ForEach-Object {
     $_.GetAttribute("id")
 })
+if (-not $Device) {
+    if ($supported.Count -eq 0) {
+        throw "No target product found in manifest.xml and -Device was not specified."
+    }
+    $Device = $supported[0]
+}
 if ($supported -notcontains $Device) {
     throw "Device $Device is not listed in manifest.xml."
 }
@@ -50,7 +45,7 @@ if (-not (Test-Path $KeyPath)) {
 New-Item -ItemType Directory -Force -Path (Join-Path $ProjectDir "bin") | Out-Null
 
 Write-Host "Using SDK: $SdkPath"
-Write-Host "Compiling EpixOcean.prg for $Device..."
+Write-Host "Compiling Cyclone.prg for $Device..."
 
 & $MonkeyC -d $Device -f $JunglePath -o $OutPath -y $KeyPath -w -r
 

@@ -1,122 +1,121 @@
 #!/usr/bin/env python3
-"""Automated hardcode audit for Epix Ocean Connect IQ project."""
+"""Automated hardcode audit for the Cyclone Connect IQ project."""
+import argparse
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
+AUDIT_CONFIG = PROJECT_DIR / "assets" / "audit.json"
 
-SOURCE_FILES = sorted((PROJECT_DIR / "source").glob("*.mc"))
-SCRIPT_FILES = [
-    PROJECT_DIR / "build.ps1",
-    PROJECT_DIR / "build.sh",
-    PROJECT_DIR / "install_to_watch.ps1",
-    PROJECT_DIR / "scripts" / "generate_assets.py",
-    PROJECT_DIR / "scripts" / "generate_demo.py",
-]
-CONFIG_FILES = [
-    PROJECT_DIR / "manifest.xml",
-    PROJECT_DIR / "monkey.jungle",
-] + sorted((PROJECT_DIR / "resources").rglob("*.xml")) \
-    + sorted((PROJECT_DIR / "resources").rglob("*.json"))
 
-PATTERNS_MC = [
-    ("hex_color", re.compile(r"0x[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{6}\b")),
-    ("screen_size", re.compile(r"\b(416|208|240|272|480)\b")),
-    ("abs_path", re.compile(r"[A-Za-z]:\\|/tmp/|/Users/|/home/")),
-    ("model_id", re.compile(r"\b(epix2)\b", re.IGNORECASE)),
-    ("visible_unit", re.compile(r'"(m/s|GARMIN|6h|--)"')),
-]
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path,
+                        help="Write the JSON report to this path outside the project.")
+    args = parser.parse_args()
+    config = json.loads(AUDIT_CONFIG.read_text(encoding="utf-8"))
+    manifest = ET.parse(PROJECT_DIR / "manifest.xml").getroot()
+    models = [
+        element.attrib["id"]
+        for element in manifest.iter()
+        if element.tag.split("}")[-1] == "product"
+    ]
+    model_pattern = re.compile(
+        r"\b(?:" + "|".join(re.escape(model) for model in models) + r")\b",
+        re.IGNORECASE,
+    )
+    absolute_paths = [
+        re.escape(pattern) if pattern.startswith("/") else pattern
+        for pattern in config["absolutePathPatterns"]
+    ]
+    common = [
+        ("abs_path", re.compile("|".join(absolute_paths))),
+        ("model_id", model_pattern),
+        ("hex_color", re.compile(config["colorPattern"])),
+    ]
+    visible = re.compile(config["visibleTextPattern"])
+    generation = json.loads(
+        (PROJECT_DIR / "assets" / "generation.json").read_text(encoding="utf-8")
+    )["fonts"]
+    screen_sizes = {str(generation["referenceSize"])}
+    for screen in generation["screens"]:
+        screen_sizes.update((str(screen["width"]), str(screen["height"])))
+    screen_pattern = re.compile(
+        r"(?<![\w.])(?:" + "|".join(sorted(screen_sizes)) + r")(?![\w.])"
+    )
+    logic_suffixes = set(config["logicSuffixes"])
+    code_suffixes = logic_suffixes | set(config["resourceSuffixes"])
+    excluded = set(config["excludedDirectories"])
+    generated = set(config["generatedDataFiles"])
 
-PATTERNS_SCRIPTS = [
-    ("abs_path", re.compile(r"[A-Za-z]:\\Users\\|/tmp/")),
-    ("hardcoded_device", re.compile(r"-d\s+epix2\b")),
-]
-
-violations = []
-checked_files = []
-
-for f in SOURCE_FILES:
-    rel = f.relative_to(PROJECT_DIR).as_posix()
-    checked_files.append(rel)
-    text = f.read_text(encoding="utf-8")
-    for lineno, line in enumerate(text.splitlines(), 1):
-        stripped = line.strip()
-        if stripped.startswith("//"):
+    violations = []
+    checked = []
+    for path in sorted(PROJECT_DIR.rglob("*")):
+        if not path.is_file() or path.suffix not in code_suffixes:
             continue
-        for kind, pat in PATTERNS_MC:
-            for m in pat.finditer(line):
+        rel = path.relative_to(PROJECT_DIR).as_posix()
+        if set(Path(rel).parts[:-1]) & excluded:
+            continue
+        checked.append(rel)
+        if rel in generated:
+            continue
+        is_logic = path.suffix in logic_suffixes
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            stripped = line.strip()
+            found = []
+            if len(line) > config["maxLineLength"]:
+                found.append(("line_length", str(len(line))))
+            comment = (
+                (path.suffix in {".py", ".sh", ".ps1"} and stripped.startswith("#"))
+                or (path.suffix in {".mc", ".js"} and stripped.startswith("//"))
+            )
+            if is_logic and not comment:
+                patterns = list(common)
+                patterns.append(("screen_size", screen_pattern))
+                if path.suffix in {".mc", ".js"}:
+                    patterns.append(("visible_text", visible))
+                for kind, pattern in patterns:
+                    for match in pattern.finditer(line):
+                        found.append((kind, match.group(0)))
+            elif not is_logic and path != AUDIT_CONFIG:
+                for match in common[0][1].finditer(line):
+                    found.append(("abs_path", match.group(0)))
+            for kind, value in found:
                 violations.append({
                     "file": rel,
                     "line": lineno,
                     "kind": kind,
-                    "match": m.group(0),
+                    "match": value,
                     "text": stripped,
                 })
 
-for f in SCRIPT_FILES:
-    if not f.exists():
-        continue
-    rel = f.relative_to(PROJECT_DIR).as_posix()
-    checked_files.append(rel)
-    text = f.read_text(encoding="utf-8")
-    for lineno, line in enumerate(text.splitlines(), 1):
-        stripped = line.strip()
-        if stripped.startswith("#"):
-            continue
-        for kind, pat in PATTERNS_SCRIPTS:
-            for m in pat.finditer(line):
-                violations.append({
-                    "file": rel,
-                    "line": lineno,
-                    "kind": kind,
-                    "match": m.group(0),
-                    "text": stripped,
-                })
+    counts = {}
+    for violation in violations:
+        kind = violation["kind"]
+        counts[kind] = counts.get(kind, 0) + 1
+    report = {
+        "checked_count": len(checked),
+        "checked_files": checked,
+        "violation_count": len(violations),
+        "violations_by_kind": counts,
+        "violations": violations,
+    }
+    if args.report:
+        destination = args.report.resolve()
+        if destination == PROJECT_DIR or PROJECT_DIR in destination.parents:
+            parser.error("The report must be written outside the project.")
+        destination.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    print(f"Checked {len(checked)} files. Violations: {len(violations)}.")
+    for violation in violations:
+        print(f"  [{violation['kind']}] {violation['file']}:{violation['line']}"
+              f" -> {violation['match']} | {violation['text']}")
+    return 1 if violations else 0
 
-for f in CONFIG_FILES:
-    if f.exists():
-        checked_files.append(f.relative_to(PROJECT_DIR).as_posix())
 
-MAX_LINE_LENGTH = 100
-CODE_SUFFIXES = {".mc", ".xml", ".json", ".ps1", ".sh", ".py", ".jungle", ".js", ".html"}
-REPORT_PATH = PROJECT_DIR / "hardcode_audit_report.json"
-
-for f in sorted(PROJECT_DIR.rglob("*")):
-    if not f.is_file() or f.suffix not in CODE_SUFFIXES or f == REPORT_PATH:
-        continue
-    rel = f.relative_to(PROJECT_DIR).as_posix()
-    if rel.split("/")[0] in {"bin", "backups", ".git", "__pycache__"}:
-        continue
-    # Generated demo data and individual translated UI strings.
-    if rel == "docs/demo/data.js":
-        continue
-    if rel not in checked_files:
-        checked_files.append(rel)
-    for lineno, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-        if len(line) > MAX_LINE_LENGTH:
-            if rel == "docs/demo/app.js" and re.fullmatch(r"\s*'.*',?", line):
-                continue
-            if rel == "manifest.xml" and line.startswith("<iq:manifest "):
-                continue
-            violations.append({
-                "file": rel,
-                "line": lineno,
-                "kind": "line_length",
-                "match": str(len(line)),
-                "text": line.strip(),
-            })
-
-report = {
-    "checked_count": len(checked_files),
-    "checked_files": checked_files,
-    "violation_count": len(violations),
-    "violations": violations,
-}
-
-REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-print(f"Checked {len(checked_files)} files. Violations: {len(violations)}.")
-for v in violations:
-    print(f"  [{v['kind']}] {v['file']}:{v['line']} -> {v['match']} | {v['text']}")
-sys.exit(0 if len(violations) == 0 else 1)
+if __name__ == "__main__":
+    sys.exit(main())

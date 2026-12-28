@@ -1,3 +1,5 @@
 <properties>
     <property id="unitSystem" type="number">0</property>
+    <property id="captionText" type="string">CYCLONE</property>
+    <property id="hideCaption" type="boolean">false</property>
 </properties>

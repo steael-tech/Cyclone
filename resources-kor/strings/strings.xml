@@ -1,0 +1,30 @@
+<strings>
+    <string id="UnitMs">m/s</string>
+    <string id="TrendPrefix">6시간</string>
+    <string id="CardinalN">북</string>
+    <string id="CardinalE">동</string>
+    <string id="CardinalS">남</string>
+    <string id="CardinalW">서</string>
+    <string id="LaunchUnavailable">이 화면을 열 수 없습니다.</string>
+    <string id="WeekdaySunday">일</string>
+    <string id="WeekdayMonday">월</string>
+    <string id="WeekdayTuesday">화</string>
+    <string id="WeekdayWednesday">수</string>
+    <string id="WeekdayThursday">목</string>
+    <string id="WeekdayFriday">금</string>
+    <string id="WeekdaySaturday">토</string>
+    <string id="UnitMph">mph</string>
+    <string id="UnitsTitle" scope="settings">측정 단위</string>
+    <string id="UnitsPrompt" scope="settings">워치 페이스에 표시할 단위를 선택하세요</string>
+    <string id="UnitsAuto" scope="settings">자동(워치 설정)</string>
+    <string id="UnitsUs" scope="settings">미국(°F, mph, inHg)</string>
+    <string id="UnitsUk" scope="settings">영국(°C, mph, hPa)</string>
+    <string id="UnitsMetric" scope="settings">미터법(°C, m/s, mmHg)</string>
+    <string id="CaptionTitle" scope="settings">사용자 지정 텍스트</string>
+    <string id="CaptionPrompt" scope="settings">원하는 텍스트를 입력하세요. 비워 두면 CYCLONE이 표시됩니다.</string>
+    <string id="HideCaptionTitle" scope="settings">텍스트 숨기기</string>
+    <string id="HideCaptionPrompt" scope="settings">기본 화면과 상시 표시 화면에 모두 적용됩니다.</string>
+    <string id="CardinalFontAlternate">3</string>
+    <string id="WeekdayFontAlternate">3</string>
+    <string id="LabelFontAlternate">2</string>
+</strings>

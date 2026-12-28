@@ -1,0 +1,246 @@
+{
+  "defaultLanguage": "en",
+  "defaultWatchLanguage": "eng",
+  "repository": "https://github.com/steael-tech/Cyclone/blob/main/",
+  "languages": {
+    "en": {
+      "watch": "eng",
+      "name": "English",
+      "readme": "README.md"
+    },
+    "fr": {
+      "watch": "fre",
+      "name": "Français",
+      "readme": "README.fr.md"
+    },
+    "de": {
+      "watch": "deu",
+      "name": "Deutsch",
+      "readme": "README.de.md"
+    },
+    "es": {
+      "watch": "spa",
+      "name": "Español",
+      "readme": "README.es.md"
+    },
+    "ru": {
+      "watch": "rus",
+      "name": "Русский",
+      "readme": "README.ru.md",
+      "pressureUnit": "мм рт. ст.",
+      "millimeters": "мм"
+    },
+    "ja": {
+      "watch": "jpn",
+      "name": "日本語",
+      "readme": "README.ja.md"
+    },
+    "ko": {
+      "watch": "kor",
+      "name": "한국어",
+      "readme": "README.ko.md"
+    },
+    "zh": {
+      "watch": "zhs",
+      "name": "简体中文",
+      "readme": "README.zh.md"
+    }
+  },
+  "watchLanguages": {
+    "eng": "English",
+    "rus": "Русский",
+    "deu": "Deutsch",
+    "fre": "Français",
+    "spa": "Español",
+    "ita": "Italiano",
+    "por": "Português",
+    "jpn": "日本語",
+    "kor": "한국어",
+    "zhs": "简体中文"
+  },
+  "screens": [
+    {
+      "label": "epix Pro (Gen 2) 42 mm — 390 × 390",
+      "model": "Garmin epix Pro (Gen 2) 42"
+    },
+    {
+      "label": "epix (Gen 2) / epix Pro 47 mm — 416 × 416",
+      "model": "Garmin epix (Gen 2) 47"
+    },
+    {
+      "label": "epix Pro (Gen 2) 51 mm — 454 × 454",
+      "model": "Garmin epix Pro (Gen 2) 51"
+    }
+  ],
+  "timeFormats": [
+    {
+      "value": "24",
+      "label": "24 h"
+    },
+    {
+      "value": "12",
+      "label": "12 h"
+    }
+  ],
+  "defaults": {
+    "units": "metric",
+    "aod": false,
+    "h24": true,
+    "wind": 5,
+    "bearing": 300,
+    "weather": "partly",
+    "temp": 18,
+    "pressure": 760,
+    "delta": -3,
+    "battery": 80,
+    "heart": 72,
+    "notifications": 0,
+    "missing": false
+  },
+  "units": [
+    "metric",
+    "us",
+    "uk"
+  ],
+  "weather": [
+    "clear",
+    "partly",
+    "cloudy",
+    "rain",
+    "snow",
+    "storm"
+  ],
+  "controls": [
+    "wind",
+    "bearing",
+    "weather",
+    "temp",
+    "pressure",
+    "battery",
+    "heart"
+  ],
+  "numericControls": [
+    "wind",
+    "bearing",
+    "temp",
+    "pressure",
+    "battery",
+    "heart"
+  ],
+  "trends": [
+    "falling",
+    "steady",
+    "rising"
+  ],
+  "weekdays": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "cardinals": [
+    "CardinalN",
+    "CardinalE",
+    "CardinalS",
+    "CardinalW"
+  ],
+  "pressureUnits": {
+    "us": "inHg",
+    "uk": "hPa",
+    "metric": "mmHg"
+  },
+  "temperatureUnits": {
+    "us": "F",
+    "metric": "C"
+  },
+  "pressureDecimals": 2,
+  "chartSamples": 12,
+  "longPressMs": 600,
+  "refreshMs": 250,
+  "dateTimeDigits": 2,
+  "ranges": {
+    "wind": {
+      "min": 0,
+      "max": 35,
+      "step": 1
+    },
+    "bearing": {
+      "min": 0,
+      "max": 359,
+      "step": 1
+    },
+    "temp": {
+      "min": -20,
+      "max": 45,
+      "step": 1
+    },
+    "pressure": {
+      "min": 720,
+      "max": 790,
+      "step": 1
+    },
+    "battery": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "heart": {
+      "min": 40,
+      "max": 200,
+      "step": 1
+    }
+  },
+  "trendValues": [
+    -3,
+    0,
+    3
+  ],
+  "format": {
+    "empty": "",
+    "padding": "0",
+    "colorPrefix": "#",
+    "fontSeparator": "_",
+    "weekdayPrefix": "Weekday",
+    "modelPlaceholder": "{model}",
+    "millimeters": "mm",
+    "rgb": {
+      "start": "rgb(",
+      "separator": ",",
+      "end": ")"
+    }
+  },
+  "canvas": {
+    "element": "canvas",
+    "context": "2d",
+    "composite": "source-in",
+    "left": "left",
+    "center": "center",
+    "lineCap": "butt",
+    "lineJoin": "miter"
+  },
+  "page": {
+    "colorScheme": "dark",
+    "colors": {
+      "bg": "#120d0a",
+      "panel": "#1b1410",
+      "line": "#3f2a1d",
+      "text": "#f7efe8",
+      "muted": "#c8b4a3",
+      "accent": "#ff7a00",
+      "headerGlow": "#361d0c",
+      "control": "#261b13",
+      "controlBorder": "#5c3d28",
+      "activeText": "#180c04",
+      "focus": "#ffb067",
+      "plainGlow": "#351e0f",
+      "plainBackground": "#100b08",
+      "bezelInner": "#231c18",
+      "bezelOuter": "#665548",
+      "black": "#000"
+    },
+    "stylesheet": "theme.css"
+  }
+}

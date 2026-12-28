@@ -1,30 +1,123 @@
-[English](README.md) | **Français** | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md)
+[English](README.md) | **Français** | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [简体中文](README.zh.md)
 
-# Epix Ocean
-
-## À qui s’adresse ce cadran ?
-
-Epix Ocean s’adresse aux pêcheurs, aux marins, aux plaisanciers, aux touristes et à toutes les personnes qui passent beaucoup de temps à l’extérieur et surveillent le vent et la pression atmosphérique. Il convient également à ceux qui souhaitent consulter leur fréquence cardiaque et leurs notifications sur le même écran que l’heure et la météo.
-
-## Présentation
+# Cyclone
 
 Un cadran sombre inspiré de l’océan pour les montres Garmin à écran AMOLED rond. Il affiche l’heure, la date, le vent, la météo, la pression atmosphérique, la fréquence cardiaque, le niveau de batterie et les notifications.
 
-**[Ouvrir la démonstration interactive](https://steael-tech.github.io/EpixOcean/demo/?lang=fr)**
+Cyclone s’adresse aux pêcheurs, aux marins, aux plaisanciers, aux touristes et à toutes les personnes qui passent beaucoup de temps à l’extérieur et surveillent le vent et la pression atmosphérique. Il convient également à ceux qui souhaitent consulter leur fréquence cardiaque et leurs notifications sur le même écran que l’heure et la météo.
 
-**[Télécharger pour Garmin epix (Gen 2) 47 mm](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2.prg)** · [Toutes les versions et autres modèles](https://github.com/steael-tech/EpixOcean/releases/latest)
+**[Ouvrir la démonstration interactive](https://steael-tech.github.io/Cyclone/demo/)** · **[Aller à l’installation](#installation)**
 
 | Écran principal | Écran atténué |
 |---|---|
-| <img src="docs/images/fre-main.png" width="320" alt="Écran principal"> | <img src="docs/images/fre-aod.png" width="320" alt="Écran atténué"> |
+| <img src="docs/images/eng-main.png" width="320" alt="Écran principal"> | <img src="docs/images/eng-aod.png" width="320" alt="Écran atténué"> |
 
-L’écran atténué est utilisé en mode toujours actif. Sur un fond noir, il affiche en couleurs tamisées un grand logo GARMIN, l’heure sans les secondes et une ligne indiquant la date, la fréquence cardiaque et la pression. Ses éléments se décalent légèrement pour aider à protéger l’écran AMOLED contre le marquage.
+L’écran atténué est utilisé en mode toujours actif. Sur un fond noir, il affiche en couleurs tamisées le texte CYCLONE en grand par défaut, l’heure sans les secondes et une ligne indiquant la date, la fréquence cardiaque et la pression. Ses éléments se décalent légèrement pour aider à protéger l’écran AMOLED contre le marquage.
+
+*Les images du cadran sont des aperçus générés avec des données de démonstration, en utilisant les mêmes ressources graphiques et polices que le cadran.*
+
+<a id="installation"></a>
+## Installation
+
+Vous avez besoin d’un ordinateur et d’un câble USB Garmin permettant le transfert de données. Téléchargez un seul fichier prêt à l’emploi pour votre montre. Il n’y a rien à décompresser.
+
+![Schéma d’installation de Cyclone](docs/images/install-fr.png)
+
+*Schéma d’installation, et non une capture d’écran d’un ordinateur.*
+
+### 1. Identifiez votre modèle de montre
+
+1. Ouvrez l’application **Garmin Connect** sur votre téléphone.
+2. Appuyez sur **Plus** en bas à droite, puis ouvrez **Appareils Garmin**.
+3. Sélectionnez votre montre et regardez son nom.
+4. Vérifiez le modèle exact et la taille du boîtier sur la boîte de la montre ou sur votre facture. Regardez si le nom contient **Pro** et quelle taille est indiquée : **42, 47 ou 51 mm**.
+5. Si vous ne connaissez toujours pas le modèle, maintenez **MENU** (bouton du milieu à gauche) sur la montre et sélectionnez **Système → Infos produit**. Ces informations aideront l’assistance Garmin à identifier votre modèle.
+
+### 2. Téléchargez le fichier pour votre montre
+
+Cliquez sur un seul lien, en face de votre modèle :
+
+| Votre montre | Téléchargement |
+|---|---|
+| Garmin epix (Gen 2) 47 mm | [Télécharger: Cyclone-epix2.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2.prg) |
+| Garmin epix Pro (Gen 2) 42 mm | [Télécharger: Cyclone-epix2pro42mm.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2pro42mm.prg) |
+| Garmin epix Pro (Gen 2) 47 mm | [Télécharger: Cyclone-epix2pro47mm.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2pro47mm.prg) |
+| Garmin epix Pro (Gen 2) 51 mm | [Télécharger: Cyclone-epix2pro51mm.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2pro51mm.prg) |
+
+Le fichier est enregistré sur votre ordinateur, généralement dans le dossier **Téléchargements**. Son nom se termine par **.prg**.
+
+### 3. Copiez le fichier sur la montre
+
+Branchez une extrémité du câble Garmin aux contacts situés au dos de la montre et l’autre à un port USB de l’ordinateur. Les contacts de la montre doivent être secs.
+
+#### Windows
+
+1. Ouvrez l’**Explorateur de fichiers** : cliquez sur l’icône de dossier dans la barre des tâches ou appuyez sur **Windows + E**.
+2. Sélectionnez **Ce PC** à gauche.
+3. Ouvrez l’appareil portant le nom de votre montre Garmin.
+4. Si vous voyez **Internal Storage** ou **Primary**, ouvrez ce dossier. Ouvrez ensuite **GARMIN → APPS**.
+5. Dans **Téléchargements**, faites un clic droit sur le fichier Cyclone et sélectionnez **Copier**.
+6. Revenez dans **GARMIN/APPS**, faites un clic droit dans une zone vide et sélectionnez **Coller**.
+7. Si la fin du nom du fichier n’est pas visible, sous Windows 11 sélectionnez **Affichage → Afficher → Extensions de noms de fichiers** dans l’Explorateur. Sous Windows 10, ouvrez l’onglet **Affichage** et cochez **Extensions de noms de fichiers**.
+
+#### Mac
+
+1. Ouvrez le **Finder**. Si la montre y apparaît, ouvrez-la et faites glisser le fichier téléchargé dans **GARMIN → APPS**.
+2. Si la montre n’apparaît pas, utilisez un ordinateur Windows, comme le recommande Garmin : macOS prend en charge de façon limitée le transfert de fichiers vers ces montres.
+3. Vous pouvez aussi installer Cyclone avec l’application **Connect IQ Store** sur un téléphone, lorsque le cadran sera disponible dans cette boutique.
+
+### 4. Déconnectez la montre en toute sécurité
+
+1. **Windows :** cliquez sur la flèche des icônes masquées en bas à droite de l’écran. Faites un clic droit sur l’icône de retrait sécurisé du matériel et sélectionnez **Éjecter GARMIN** ou l’éjection de votre appareil. Attendez le message indiquant que le matériel peut être retiré.
+2. Certains appareils Garmin ne proposent pas d’option d’éjection. Dans ce cas, débranchez le câble uniquement lorsque la copie est complètement terminée.
+3. **Mac :** si la montre apparaît dans le Finder, cliquez sur l’icône d’éjection à côté d’elle. Sinon, débranchez le câble après la fin de la copie.
+4. Débranchez le câble et attendez quelques secondes que la montre installe le cadran.
+
+### 5. Sélectionnez Cyclone sur la montre
+
+1. Affichez l’heure actuelle sur votre montre.
+2. Maintenez **MENU**, le bouton du milieu à gauche.
+3. Sélectionnez **Cadran de montre**.
+4. Utilisez **UP** et **DOWN** pour trouver **Cyclone**.
+5. Appuyez sur **START** (bouton supérieur à droite).
+6. Sélectionnez **Appliquer**.
+
+### Comment mettre à jour le cadran
+
+1. Téléchargez le nouveau fichier pour le même modèle avec le lien ci-dessus.
+2. Branchez la montre et ouvrez **GARMIN/APPS**.
+3. Copiez le nouveau fichier dans ce dossier et choisissez **Remplacer le fichier** si l’ordinateur le demande.
+4. Si le navigateur a ajouté, par exemple, **(1)** au nom du nouveau fichier, supprimez de la montre uniquement l’ancien fichier Cyclone, puis copiez le nouveau.
+5. Déconnectez la montre en toute sécurité et sélectionnez **Cyclone**.
+
+Si ce cadran était installé sous son ancien nom, enregistrez une copie de l’ancien fichier **EpixOcean.prg** sur l’ordinateur et supprimez **EpixOcean.prg** de **GARMIN/APPS** pour éviter les doublons.
+
+### Comment supprimer le cadran
+
+1. Sur la montre, maintenez **MENU**, ouvrez **Cadran de montre** et sélectionnez un autre cadran.
+2. Branchez la montre à l’ordinateur et ouvrez **GARMIN/APPS**.
+3. Supprimez uniquement le fichier Cyclone que vous y avez copié. Ne supprimez pas les autres fichiers.
+4. Déconnectez la montre en toute sécurité.
+
+### Si Cyclone n’apparaît pas
+
+1. Vérifiez que le fichier se trouve bien dans **GARMIN/APPS**, et non directement dans **GARMIN** ou dans un autre dossier.
+2. Vérifiez que vous avez téléchargé le fichier correspondant à votre modèle. En cas d’erreur, supprimez ce fichier de la montre et copiez le bon.
+3. Vérifiez la fin du nom : elle doit être **.prg**, sans **.zip** ni **.txt** après. Téléchargez de nouveau le fichier avec le lien direct.
+4. Vérifiez qu’il n’y a qu’un seul fichier Cyclone sur la montre et aucune ancienne version de ce cadran.
+5. Si l’ordinateur ne détecte pas la montre, rebranchez le câble, essayez un autre port USB ou un autre câble Garmin permettant le transfert de données.
+6. Si l’ordinateur ne détecte toujours pas la montre, débranchez le câble. Sur la montre, maintenez **MENU**, ouvrez **Système** et vérifiez que **Mode USB** est réglé sur **MTP**. Rebranchez ensuite la montre.
+7. Redémarrez la montre : maintenez **LIGHT** (bouton supérieur à gauche) et sélectionnez **Éteindre**. Appuyez ensuite sur **LIGHT** pour rallumer la montre.
+8. Si la montre affiche l’icône **IQ!**, supprimez le fichier Cyclone de la montre et réinstallez le fichier correspondant à votre modèle.
+9. Si rien ne fonctionne, contactez l’auteur sur [GitHub](https://github.com/steael-tech/Cyclone/issues) en indiquant le modèle de votre montre.
+
+Instructions officielles Garmin : [manuel epix (Gen 2)](https://www8.garmin.com/manuals/webhelp/GUID-E5C62F3F-DCE3-4197-8CA5-E419B2A55D12/FR-FR/epix_(Gen_2)_Series_OM_FR-FR.pdf) · [connexion à Windows](https://support.garmin.com/en-US/?faq=BAoGNOOLURAVh0AatVJiv5) · [déconnexion sécurisée](https://support.garmin.com/en-US/?faq=oboLdLIfkY8cuY6jauRem7).
 
 ## Au poignet
 
 <img src="docs/images/wrist-main.jpg" width="420" alt="Visualisation de démonstration de l’écran principal au poignet"> <img src="docs/images/wrist-aod.jpg" width="420" alt="Visualisation de démonstration de l’écran atténué au poignet">
 
-*Visualisation de démonstration, et non photographie d’un appareil réel. Les images du cadran sont des captures du simulateur Connect IQ.*
+*Visualisation de démonstration, et non photographie d’un appareil réel.*
 
 ## Guide des écrans
 
@@ -51,7 +144,7 @@ Les couleurs sont calculées à partir de la vitesse du vent d’origine, avant 
 
 ### Notifications
 
-Lorsqu’une nouvelle notification arrive, une enveloppe orange et le nombre de notifications remplacent le cœur et la fréquence cardiaque. Maintenez le doigt sur la colonne inférieure gauche pour ouvrir les notifications. Une fois celles-ci ouvertes, la fréquence cardiaque réapparaît. L’enveloppe s’affiche de nouveau lorsque le nombre de notifications augmente. Au-delà de 99, le compteur indique `99+`.
+Lorsqu’une nouvelle notification arrive, une enveloppe orange et le nombre de notifications remplacent le cœur et la fréquence cardiaque. Une fois celles-ci ouvertes, la fréquence cardiaque réapparaît. L’enveloppe s’affiche de nouveau lorsque le nombre de notifications augmente. Au-delà de 99, le compteur indique `99+`.
 
 ### Commandes
 
@@ -67,9 +160,19 @@ Réveillez la montre pour afficher l’écran principal. **Maintenez le doigt im
 
 Ces raccourcis sont désactivés sur l’écran atténué.
 
+## Texte personnalisé au-dessus de l’heure
+
+**Vous pouvez saisir le texte de votre choix.**
+
+- **Garmin Connect :** ouvrez **Plus → Appareils Garmin**, sélectionnez votre montre, puis **Activités et applications**. Ouvrez la catégorie des cadrans, sélectionnez **Cyclone**, puis **Paramètres**.
+- **Garmin Express :** connectez votre montre à l’ordinateur, sélectionnez l’appareil et ouvrez **IQ Apps**. Cliquez avec le bouton droit sur **Cyclone** et sélectionnez **Paramètres**.
+- **Connect IQ Store :** ouvrez **Appareil → Mes cadrans → Cyclone → Paramètres**.
+
+Saisissez votre texte dans **Texte personnalisé**, enregistrez et synchronisez la montre. Les alphabets latin et cyrillique sont pris en charge. Un texte long est automatiquement réduit pour s’adapter à l’écran. Effacez le champ pour rétablir **CYCLONE**. Activez **Masquer le texte** pour masquer le texte sur l’écran principal et sur l’écran atténué ; désactivez cette option pour l’afficher à nouveau.
+
 ## Langues
 
-Le cadran suit automatiquement la langue du système de la montre, y compris pour les jours de la semaine, les points cardinaux et les unités :
+Le cadran suit automatiquement la langue du système de la montre, y compris pour les jours de la semaine et les points cardinaux :
 
 - English (langue par défaut et langue de secours)
 - Русский
@@ -78,10 +181,13 @@ Le cadran suit automatiquement la langue du système de la montre, y compris pou
 - Español
 - Italiano
 - Português
+- 日本語
+- 한국어
+- 简体中文
 
 Si la montre utilise une autre langue, le cadran s’affiche en anglais.
 
-<img src="docs/images/eng-main.png" width="200" alt="Anglais"> <img src="docs/images/rus-main.png" width="200" alt="Russe"> <img src="docs/images/deu-main.png" width="200" alt="Allemand"> <img src="docs/images/spa-main.png" width="200" alt="Espagnol">
+<img src="docs/images/deu-main.png" width="180" alt="Deutsch"> <img src="docs/images/fre-main.png" width="180" alt="Français"> <img src="docs/images/spa-main.png" width="180" alt="Español"> <img src="docs/images/jpn-main.png" width="180" alt="日本語"> <img src="docs/images/kor-main.png" width="180" alt="한국어"> <img src="docs/images/zhs-main.png" width="180" alt="简体中文"> <img src="docs/images/rus-main.png" width="180" alt="Русский">
 
 ## Unités de mesure
 
@@ -91,64 +197,50 @@ Si la montre utilise une autre langue, le cadran s’affiche en anglais.
 | États-Unis | °F | mph | inHg |
 | Royaume-Uni | °C | mph | hPa |
 
-Par défaut, le cadran utilise le mode **Automatique** et lit les réglages d’unités de la montre, indépendamment de la langue :
+Par défaut, le cadran utilise le mode **Automatique** et lit les réglages de température et de vitesse de la montre, indépendamment de la langue.
 
-- La température suit le réglage de température de la montre.
-- Le vent suit le réglage de vitesse de la montre.
-- Garmin Connect IQ ne fournit pas le réglage de l’unité de pression de la montre. Si la distance ou la vitesse est réglée en unités impériales, la pression s’affiche en inHg lorsque la température est en Fahrenheit, et en hPa lorsqu’elle est en Celsius. Sinon, la pression s’affiche en mmHg.
+Garmin Connect IQ ne fournit pas le réglage de l’unité de pression de la montre. Si la distance ou la vitesse est réglée en unités impériales, la pression s’affiche en inHg lorsque la température est en Fahrenheit, et en hPa lorsqu’elle est en Celsius. Sinon, la pression s’affiche en mmHg.
 
 Pour choisir un ensemble fixe, ouvrez les réglages du cadran dans Garmin Connect ou dans l’application Connect IQ et sélectionnez **Unités de mesure** : Automatique, États-Unis, Royaume-Uni ou Métrique. La disponibilité de ces réglages pour un cadran installé manuellement dépend des applications Garmin.
 
-Le cadran affiche la température avec un signe degré et la pression sans unité, conformément à son design d’origine. La vitesse du vent est toujours accompagnée de son unité. Les mêmes unités de pression sont utilisées sur les écrans principal et atténué.
+La température s’affiche avec un signe degré, la pression sans unité et la vitesse du vent toujours avec son unité.
 
 <img src="docs/images/eng-main.png" width="240" alt="Unités métriques"> <img src="docs/images/us-main.png" width="240" alt="Unités des États-Unis"> <img src="docs/images/uk-main.png" width="240" alt="Unités du Royaume-Uni">
 
 *De gauche à droite : métrique, États-Unis, Royaume-Uni.*
 
-## Montres testées
+## Montres compatibles
 
-La disposition s’adapte à la taille de l’écran. Ces modèles ont été compilés et vérifiés dans le simulateur Connect IQ :
+La disposition s’adapte à la taille de l’écran. Ce cadran est compatible avec les modèles suivants. Les liens de téléchargement se trouvent dans la section [installation](#installation).
 
-| Montre | Écran | Téléchargement |
-|---|---|---|
-| Garmin epix (Gen 2) 47 mm | 416 × 416 | [EpixOcean-epix2.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2.prg) |
-| Garmin epix Pro (Gen 2) 42 mm | 390 × 390 | [EpixOcean-epix2pro42mm.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2pro42mm.prg) |
-| Garmin epix Pro (Gen 2) 47 mm | 416 × 416 | [EpixOcean-epix2pro47mm.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2pro47mm.prg) |
-| Garmin epix Pro (Gen 2) 51 mm | 454 × 454 | [EpixOcean-epix2pro51mm.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2pro51mm.prg) |
+| Montre | Écran |
+| --- | --- |
+| Garmin epix (Gen 2) 47 mm | 416 × 416 |
+| Garmin epix Pro (Gen 2) 42 mm | 390 × 390 |
+| Garmin epix Pro (Gen 2) 47 mm | 416 × 416 |
+| Garmin epix Pro (Gen 2) 51 mm | 454 × 454 |
 
 | 390 × 390 | 416 × 416 | 454 × 454 |
 |---|---|---|
 | <img src="docs/images/epix2pro42mm-main.png" width="240" alt="390 × 390"> | <img src="docs/images/eng-main.png" width="240" alt="416 × 416"> | <img src="docs/images/epix2pro51mm-main.png" width="240" alt="454 × 454"> |
 
-## Installation
-
-1. Téléchargez dans le tableau ci-dessus le fichier `.prg` correspondant **exactement à votre modèle de montre**.
-2. Connectez la montre à votre ordinateur avec un câble USB.
-3. Ouvrez la mémoire de la montre et copiez le fichier `.prg` dans **`GARMIN/APPS`**.
-4. Déconnectez la montre en toute sécurité.
-5. Sélectionnez **Epix Ocean** parmi les cadrans de votre montre.
-
-Pour le supprimer, effacez ce même fichier `.prg` du dossier `GARMIN/APPS`.
-
-## Compilation depuis les sources
+## Pour les développeurs : compilation depuis les sources
 
 Installez le [SDK Connect IQ](https://developer.garmin.com/connect-iq/sdk/) et les profils des modèles souhaités. Créez votre propre clé de signature de développeur et enregistrez-la sous le nom `developer_key.der` dans le dossier du projet. Ne publiez jamais cette clé.
 
 - Windows : `powershell -ExecutionPolicy Bypass -File build.ps1 -Device epix2`
 - Linux/macOS : `./build.sh epix2`
 
-Les ressources générées sont incluses dans le dépôt : vous pouvez compiler sans les régénérer. Pour régénérer les polices et les logos, installez Pillow et fontTools, définissez `EPIXOCEAN_FONT_DIR` sur un dossier contenant les polices indiquées dans `assets/generation.json`, puis exécutez `python3 scripts/generate_assets.py`. Exécutez ensuite `python3 scripts/generate_demo.py` pour mettre à jour la démonstration web.
-
-## Cadrans sur mesure
-
-Vous souhaitez un cadran personnel ? L’auteur, basé au Kazakhstan, crée **des cadrans Garmin sur commande**, avec le design et les fonctions de votre choix. Contact : [steael-tech sur GitHub](https://github.com/steael-tech).
+Les ressources générées sont incluses dans le dépôt : vous pouvez compiler sans les régénérer. Pour régénérer les polices, installez Pillow et fontTools, définissez `CYCLONE_FONT_DIR` sur un dossier contenant les polices indiquées dans `assets/generation.json`, puis exécutez `python3 scripts/generate_assets.py`. Exécutez ensuite `python3 scripts/generate_demo.py` pour mettre à jour la démonstration web.
 
 ## Auteur
 
 Roman — [steael-tech](https://github.com/steael-tech), Kazakhstan.
 
+Vous souhaitez un cadran personnel ? L’auteur, basé au Kazakhstan, crée **des cadrans Garmin sur commande**, avec le design et les fonctions de votre choix. Contact : [steael-tech sur GitHub](https://github.com/steael-tech).
+
 ## Polices
 
-Les polices bitmap sont dérivées de Barlow Condensed, Barlow Semi Condensed et Roboto Condensed, distribuées sous la licence SIL Open Font License 1.1.
+Les polices bitmap sont dérivées de Barlow Condensed, Barlow Semi Condensed, Roboto Condensed, Montserrat et Noto Sans CJK, distribuées sous la licence SIL Open Font License 1.1.
 
-[Barlow](third-party/Barlow-OFL.txt) · [Roboto Condensed](third-party/RobotoCondensed-OFL.txt)
+[Barlow](third-party/Barlow-OFL.txt) · [Roboto Condensed](third-party/RobotoCondensed-OFL.txt) · [Liberation Sans](third-party/LiberationSans-OFL.txt) · [Montserrat](third-party/Montserrat-OFL.txt) · [Noto Sans CJK](third-party/NotoSansCJK-OFL.txt)

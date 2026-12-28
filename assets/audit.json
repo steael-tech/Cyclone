@@ -1,0 +1,35 @@
+{
+  "maxLineLength": 100,
+  "colorPattern": "0x[0-9A-Fa-f]{6}\\b|#[0-9A-Fa-f]{6}\\b",
+  "visibleTextPattern": "[\"'](?:m/s|mmHg|inHg|hPa|GARMIN|CYCLONE|6h|--|°|%)[\"']",
+  "logicSuffixes": [
+    ".mc",
+    ".ps1",
+    ".sh",
+    ".py",
+    ".js"
+  ],
+  "resourceSuffixes": [
+    ".xml",
+    ".json",
+    ".jungle",
+    ".html",
+    ".css"
+  ],
+  "excludedDirectories": [
+    "bin",
+    "backups",
+    ".git",
+    "__pycache__"
+  ],
+  "generatedDataFiles": [
+    "docs/demo/data.js"
+  ],
+  "absolutePathPatterns": [
+    "[A-Za-z]:[\\\\/](?:Users|Windows|Program)",
+    "/tmp/",
+    "/Users/",
+    "/home/",
+    "/workspace/"
+  ]
+}

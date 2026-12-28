@@ -46,9 +46,39 @@
     ],
     "windTickClearanceDeg": 7
   },
-  "logo": {
-    "mainY": 0.158654,
-    "aodY": 0.199519
+  "caption": {
+    "textProperty": "captionText",
+    "hideProperty": "hideCaption",
+    "wideFace": "Swiss721Regular",
+    "fallbackFace": "RobotoCondensedRegular",
+    "whitespace": " \t\n\r ",
+    "glyphHeightRatio": 0.8,
+    "main": {
+      "y": 0.158654,
+      "fontSize": 0.081731,
+      "maxHeight": 0.096154,
+      "maxWidth": 0.504808,
+      "radius": 0.435096,
+      "shiftMargin": 0,
+      "color": "wordmark",
+      "bitmapFont": "captionMain"
+    },
+    "aod": {
+      "y": 0.199519,
+      "fontSize": 0.120192,
+      "maxHeight": 0.153846,
+      "maxWidth": 0.649038,
+      "radius": 0.490385,
+      "shiftMargin": 0.009615,
+      "color": "aodCaption",
+      "bitmapFont": "captionAod"
+    },
+    "wideCharacterRange": [
+      32,
+      126
+    ],
+    "ellipsis": "...",
+    "mainMode": "main"
   },
   "status": {
     "rowY": 0.242789,

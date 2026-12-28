@@ -1,90 +1,34 @@
 #!/usr/bin/env python3
-"""Generate Connect IQ logos and BMFont fonts from resources/json/*."""
+"""Generate Connect IQ BMFont fonts from assets/generation.json."""
 import json
 import math
 import os
 import xml.etree.ElementTree as ET
 from fontTools.ttLib import TTFont
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 RES_DIR = PROJECT_DIR / "resources"
 JSON_DIR = RES_DIR / "json"
-DRAWABLES_DIR = RES_DIR / "drawables"
 FONTS_DIR = RES_DIR / "fonts"
 ASSETS_DIR = PROJECT_DIR / "assets"
+WHITE = ImageColor.getrgb("white")
+TRANSPARENT_WHITE = (*WHITE, 0)
+OPAQUE = WHITE[0]
 
 
-def find_ttf(filename: str, layout: dict) -> Path:
+def find_ttf(filename: str) -> Path:
     local = ASSETS_DIR / "fonts" / Path(filename).name
     if local.exists():
         return local
-    env = os.environ.get("EPIXOCEAN_FONT_DIR")
+    env = os.environ.get("CYCLONE_FONT_DIR")
     dirs = [Path(env)] if env else []
     for d in dirs:
         for p in (d / filename, d / Path(filename).name):
             if p.exists():
                 return p
     raise FileNotFoundError(f"Font not found: {filename}")
-
-
-def hex_to_rgb(h: str) -> tuple[int, int, int]:
-    h = h.lstrip("#")
-    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
-
-
-def generate_logo(
-    src_path: Path,
-    target_width: int,
-    color_hex: str,
-    out_path: Path,
-    word_right_ratio: float,
-    logo_cfg=None,
-    word_only: bool = False,
-) -> None:
-    src = Image.open(src_path).convert("RGBA")
-    bbox = src.getbbox()
-    if bbox:
-        src = src.crop(bbox)
-    w, h = src.size
-    if logo_cfg is not None and logo_cfg.get("strokeReduction"):
-        alpha = src.getchannel("A")
-        radius = max(1, int(round(w * float(logo_cfg["strokeReduction"]))))
-        kernel = radius + radius + 1
-        padded = ImageOps.expand(alpha, border=radius, fill=0)
-        thin = padded.filter(ImageFilter.MinFilter(kernel))
-        thin = thin.crop((radius, radius, radius + w, radius + h))
-        # Keep the brand triangle and the small registered mark intact.
-        top = int(round(h * float(logo_cfg["lettersTopRatio"])))
-        right = int(round(w * word_right_ratio))
-        thin.paste(alpha.crop((0, 0, w, top)), (0, 0))
-        thin.paste(alpha.crop((right, 0, w, h)), (right, 0))
-        src.putalpha(thin)
-    new_h = max(1, int(round(h * (target_width / float(w)))))
-    resized = src.resize((target_width, new_h), Image.Resampling.LANCZOS)
-    # Balance the registered mark so the GARMIN word itself is centered.
-    padding = max(0, int(round(target_width * (1 - word_right_ratio))))
-    cr, cg, cb = hex_to_rgb(color_hex)
-    colored = Image.new("RGBA", resized.size, (cr, cg, cb, 0))
-    colored.putalpha(resized.getchannel("A"))
-    tinted = Image.new("RGBA", (target_width + padding, new_h), (cr, cg, cb, 0))
-    tinted.paste(colored, (padding, 0))
-    if word_only:
-        if logo_cfg is None:
-            raise ValueError("Logo configuration is required to extract the word")
-        top = int(round(new_h * float(logo_cfg["lettersTopRatio"])))
-        # Skip the gap between the removed triangle and the letters.
-        while top < new_h - 1 and tinted.getchannel("A").crop(
-                (0, top, tinted.width, top + 1)).getextrema()[1] <= 1:
-            top += 1
-        right = padding + int(round(target_width * word_right_ratio))
-        word = tinted.crop((padding, top, right, new_h))
-        bounds = word.getchannel("A").getbbox()
-        if bounds is None:
-            raise ValueError("The generated GARMIN word is empty")
-        tinted = word.crop(bounds)
-    tinted.save(out_path, format="PNG", optimize=True)
 
 
 def generate_bmfont(
@@ -97,8 +41,11 @@ def generate_bmfont(
     weight=None,
     bold=True,
     advance_path=None,
+    center_glyphs=False,
+    font_index=0,
+    fallback=None,
 ) -> None:
-    font = ImageFont.truetype(str(ttf_path), font_size)
+    font = ImageFont.truetype(str(ttf_path), font_size, index=font_index)
     if weight is not None:
         axes = font.get_variation_axes()
         font.set_variation_by_axes([
@@ -111,16 +58,28 @@ def generate_bmfont(
     advance_font = font
     if advance_path is not None:
         advance_font = ImageFont.truetype(str(advance_path), font_size)
+    fallback_font = None
+    primary_cmap = {}
+    if fallback is not None:
+        fallback_font = ImageFont.truetype(
+            str(fallback["path"]), fallback["size"], index=fallback["index"]
+        )
+        primary_cmap = TTFont(ttf_path, fontNumber=font_index).getBestCmap()
     glyphs = []
     for ch in dict.fromkeys(chars):
-        adv = max(1, int(round(advance_font.getlength(ch))))
-        x0, y0, x1, y1 = font.getbbox(ch, anchor="la")
+        glyph_font = font
+        glyph_advance = advance_font
+        if fallback_font is not None and ord(ch) not in primary_cmap:
+            glyph_font = fallback_font
+            glyph_advance = fallback_font
+        adv = max(1, int(round(glyph_advance.getlength(ch))))
+        x0, y0, x1, y1 = glyph_font.getbbox(ch, anchor="la")
         if x1 <= x0 or y1 <= y0:
             glyphs.append((ch, None, 0, 0, 0, 0, adv))
             continue
         gw, gh = x1 - x0, y1 - y0
         gimg = Image.new("L", (gw, gh), 0)
-        ImageDraw.Draw(gimg).text((-x0, -y0), ch, font=font, fill=255, anchor="la")
+        ImageDraw.Draw(gimg).text((-x0, -y0), ch, font=glyph_font, fill=OPAQUE, anchor="la")
         actual = gimg.getbbox()
         if actual is None:
             glyphs.append((ch, None, 0, 0, 0, 0, adv))
@@ -131,8 +90,14 @@ def generate_bmfont(
         gw, gh = gimg.size
         glyphs.append((ch, gimg, gw, gh, x0, y0, adv))
 
-    ref = font.getbbox("0", anchor="la")
-    digit_center = (ref[1] + ref[3]) / 2.0
+    if center_glyphs:
+        visible = [g for g in glyphs if g[1] is not None]
+        digit_center = (
+            min(g[5] for g in visible) + max(g[5] + g[3] for g in visible)
+        ) / 2.0
+    else:
+        ref = font.getbbox("0", anchor="la")
+        digit_center = (ref[1] + ref[3]) / 2.0
     half = int(math.ceil(max(
         max(abs(g[5] - digit_center), abs(g[5] + g[3] - digit_center))
         for g in glyphs if g[1] is not None
@@ -154,10 +119,10 @@ def generate_bmfont(
         row_h = max(row_h, gh)
 
     atlas_h = y_cur + row_h + pad
-    atlas = Image.new("RGBA", (atlas_w, atlas_h), (255, 255, 255, 0))
+    atlas = Image.new("RGBA", (atlas_w, atlas_h), TRANSPARENT_WHITE)
     for ch, gimg, px, py, gw, gh, xoff, yoff, adv in placed:
         if gimg is not None:
-            rgba = Image.new("RGBA", (gw, gh), (255, 255, 255, 0))
+            rgba = Image.new("RGBA", (gw, gh), TRANSPARENT_WHITE)
             rgba.putalpha(gimg)
             atlas.paste(rgba, (px, py))
 
@@ -190,6 +155,7 @@ def generate_bmfont(
 def write_aod_outlines(layout: dict) -> None:
     """Store glyph outlines so the watch can choose a time font that fits the screen."""
     ref = int(layout["fonts"]["referenceSize"])
+    precision = layout["precision"]
     outlines = {}
     for key in layout["aod"]["timeFonts"]:
         definition = layout["fonts"]["definitions"][key]
@@ -229,8 +195,8 @@ def write_aod_outlines(layout: dict) -> None:
                             for xx in (left, right):
                                 for yy in (y0, y1):
                                     envelope.append([
-                                        round(xx / ref, 5),
-                                        round((yy - line_height / 2) / ref, 5),
+                                        round(xx / ref, precision["envelope"]),
+                                        round((yy - line_height / 2) / ref, precision["envelope"]),
                                     ])
                 chars[chr(c["id"])] = envelope
         outlines[key] = chars
@@ -240,18 +206,18 @@ def write_aod_outlines(layout: dict) -> None:
     shared = {}
     for ch, points in outlines[first].items():
         shared[ch] = [
-            [round(xx * ref / first_size, 4), round(yy * ref / first_size, 4)]
+            [
+                round(xx * ref / first_size, precision["outline"]),
+                round(yy * ref / first_size, precision["outline"]),
+            ]
             for xx, yy in points
         ]
     layout["aod"]["timeOutlines"] = shared
     layout["aod"]["timeFontScales"] = {
-        key: round(layout["fonts"]["definitions"][key]["size"] / ref, 6)
+        key: round(layout["fonts"]["definitions"][key]["size"] / ref, precision["scale"])
         for key in layout["aod"]["timeFonts"]
     }
-    runtime = {k: v for k, v in layout.items() if k not in ("fonts", "outlineBands")}
-    runtime["logo"] = {
-        k: v for k, v in layout["logo"].items() if k in ("mainY", "aodY")
-    }
+    runtime = {k: v for k, v in layout.items() if k not in ("fonts", "outlineBands", "precision")}
     serialized = json.dumps(runtime, indent=2, ensure_ascii=False)
     (JSON_DIR / "layout.json").write_text(serialized + "\n", encoding="utf-8")
 
@@ -261,6 +227,14 @@ def generate_definition(definition: dict, layout: dict, folder: Path, lang,
     """Generate a font with every character used by its localized strings."""
     cfg = layout["fonts"]
     chars = definition.get("chars", "")
+    caption_mode = definition.get("captionMode")
+    if caption_mode is not None:
+        strings = ET.parse(RES_DIR / "strings" / "strings.xml").getroot()
+        default = strings.find(f"string[@id='{definition['defaultString']}']")
+        if default is None or default.text is None:
+            raise ValueError(f"Missing default caption for {definition['file']}")
+        chars = default.text
+        default_text = default.text
     prefixes = definition.get("localizedStringPrefixes", [])
     if prefixes:
         files = [RES_DIR / "strings" / "strings.xml"]
@@ -274,32 +248,82 @@ def generate_definition(definition: dict, layout: dict, folder: Path, lang,
                     files.append(path)
         else:
             files.append(PROJECT_DIR / f"resources-{lang}" / "strings" / "strings.xml")
-        for path in files:
-            for item in ET.parse(path).getroot():
-                if any(item.attrib["id"].startswith(prefix) for prefix in prefixes):
-                    chars += item.text or ""
+        if lang is not None and definition.get("localizedOnly", False):
+            merged = {}
+            for path in files:
+                for item in ET.parse(path).getroot():
+                    merged[item.attrib["id"]] = item.text or ""
+            for ident, value in merged.items():
+                if any(ident.startswith(prefix) for prefix in prefixes) \
+                        and not ident.endswith("FontAlternate"):
+                    chars += value
+        else:
+            for path in files:
+                for item in ET.parse(path).getroot():
+                    if any(item.attrib["id"].startswith(prefix) for prefix in prefixes):
+                        chars += item.text or ""
     chars = "".join(dict.fromkeys(chars))
-    ttf = find_ttf(definition["family"], layout)
-    cmap = TTFont(ttf).getBestCmap()
+    ttf = find_ttf(definition["family"])
+    font_index = int(definition.get("fontIndex", 0))
+    cmap = dict(TTFont(ttf, fontNumber=font_index).getBestCmap())
+    fallback = None
+    if "fallback" in definition:
+        spec = definition["fallback"]
+        fallback_path = find_ttf(spec["family"])
+        fallback_index = int(spec.get("fontIndex", 0))
+        fallback_cmap = TTFont(fallback_path, fontNumber=fallback_index).getBestCmap()
+        for code, glyph in fallback_cmap.items():
+            cmap.setdefault(code, glyph)
+        fallback = {
+            "path": fallback_path,
+            "index": fallback_index,
+            "size": max(1, int(round(int(spec["size"]) * scale))),
+        }
     missing = [ch for ch in chars if ord(ch) not in cmap]
     if missing:
         raise ValueError(f"Font {definition['file']} is missing characters: {''.join(missing)}")
+    screen = int(round(int(cfg["referenceSize"]) * scale))
+    if caption_mode is not None:
+        caption = layout["caption"]
+        mode = caption[caption_mode]
+        font_size = max(1, int(math.floor(mode["fontSize"] * screen + 0.5)))
+    else:
+        font_size = max(1, int(round(int(definition["size"]) * scale)))
+    if caption_mode is not None:
+        while font_size > 1:
+            font = ImageFont.truetype(ttf, font_size)
+            half_height = font_size * caption["glyphHeightRatio"] / 2
+            shift = mode["shiftMargin"] * screen
+            dy = screen / 2 - (mode["y"] * screen - half_height) + shift
+            radius = mode["radius"] * screen
+            available = int(2 * math.sqrt(radius * radius - dy * dy) - 2 * shift) \
+                if dy < radius else 0
+            available = min(available, int(math.floor(mode["maxWidth"] * screen + 0.5)))
+            width = sum(max(1, int(round(font.getlength(ch)))) for ch in default_text)
+            if font_size * caption["glyphHeightRatio"] <= mode["maxHeight"] * screen \
+                    and width <= available:
+                break
+            font_size -= 1
+
     generate_bmfont(
         ttf,
-        max(1, int(round(int(definition["size"]) * scale))),
+        font_size,
         chars,
         folder / definition["file"],
-        int(cfg["atlasWidth"]),
+        int(definition.get("atlasWidth", cfg["atlasWidth"])),
         int(cfg["padding"]),
         definition.get("weight"),
         definition.get("bold", True),
-        find_ttf(definition["advanceFamily"], layout)
+        find_ttf(definition["advanceFamily"])
         if "advanceFamily" in definition else None,
+        caption_mode is not None or bool(definition.get("centerGlyphs", False)),
+        font_index,
+        fallback,
     )
 
 
-def generate_screen_assets(layout: dict, theme: dict) -> None:
-    """Generate scaled fonts and logos for each additional screen size."""
+def generate_screen_assets(layout: dict) -> None:
+    """Generate scaled fonts for each additional screen size."""
     cfg = layout["fonts"]
     ref = int(cfg["referenceSize"])
     for screen in cfg.get("screens", []):
@@ -308,9 +332,7 @@ def generate_screen_assets(layout: dict, theme: dict) -> None:
         suffix = f'{screen["shape"]}-{width}x{height}'
         root = PROJECT_DIR / f"resources-{suffix}"
         fonts = root / "fonts"
-        drawables = root / "drawables"
         fonts.mkdir(parents=True, exist_ok=True)
-        drawables.mkdir(parents=True, exist_ok=True)
 
         for definition in cfg["definitions"].values():
             generate_definition(definition, layout, fonts, None, scale)
@@ -318,49 +340,27 @@ def generate_screen_assets(layout: dict, theme: dict) -> None:
             (FONTS_DIR / "fonts.xml").read_text(encoding="utf-8"), encoding="utf-8"
         )
 
-        for mode, color in (("main", "wordmark"), ("aod", "aodLogo")):
-            key = f"{mode}Width"
-            generate_logo(
-                ASSETS_DIR / "garmin_full_logo.png",
-                int(round(float(layout["logo"][key]) * ref * scale)),
-                theme["colors"][color],
-                drawables / f"logo_garmin_{mode}.png",
-                float(layout["logo"]["wordRightRatio"]),
-                layout["logo"],
-                bool(layout["logo"].get(f"{mode}WordOnly", False)),
-            )
-        tree = ET.parse(DRAWABLES_DIR / "drawables.xml")
-        for item in list(tree.getroot()):
-            if item.attrib.get("id") not in ("LogoMain", "LogoAod"):
-                tree.getroot().remove(item)
-        tree.write(drawables / "drawables.xml", encoding="utf-8", xml_declaration=False)
-
         for lang, overrides in cfg.get("localized", {}).items():
             for definition in overrides.values():
                 generate_definition(definition, layout, fonts, lang, scale)
 
 
 def main() -> None:
-    theme = json.loads((JSON_DIR / "theme.json").read_text(encoding="utf-8"))
     layout = json.loads((JSON_DIR / "layout.json").read_text(encoding="utf-8"))
     generation = json.loads((ASSETS_DIR / "generation.json").read_text(encoding="utf-8"))
     layout["fonts"] = generation["fonts"]
-    layout["logo"].update(generation["logo"])
     layout["outlineBands"] = generation["outlineBands"]
+    layout["precision"] = generation["precision"]
+    fonts = layout["fonts"]
+    for overrides in fonts.get("localized", {}).values():
+        for key, definition in overrides.items():
+            base = dict(fonts["definitions"][key])
+            if definition.get("family", base["family"]) != base["family"]:
+                for option in ("weight", "fontIndex", "advanceFamily", "fallback"):
+                    base.pop(option, None)
+            overrides[key] = {**base, **definition}
     cfg = layout["fonts"]
-    ref_size = int(cfg["referenceSize"])
-    DRAWABLES_DIR.mkdir(parents=True, exist_ok=True)
     FONTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    logo_src = ASSETS_DIR / "garmin_full_logo.png"
-    ratio = float(layout["logo"]["wordRightRatio"])
-    for mode, color in (("main", "wordmark"), ("aod", "aodLogo")):
-        width = int(round(layout["logo"][mode + "Width"] * ref_size))
-        generate_logo(
-            logo_src, width, theme["colors"][color],
-            DRAWABLES_DIR / f"logo_garmin_{mode}.png", ratio, layout["logo"],
-            bool(layout["logo"].get(mode + "WordOnly", False))
-        )
 
     for definition in cfg["definitions"].values():
         generate_definition(definition, layout, FONTS_DIR, None)
@@ -384,7 +384,7 @@ def main() -> None:
     lines.append(closing)
     (FONTS_DIR / "fonts.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    generate_screen_assets(layout, theme)
+    generate_screen_assets(layout)
 
     if "timeFonts" in layout["aod"]:
         write_aod_outlines(layout)

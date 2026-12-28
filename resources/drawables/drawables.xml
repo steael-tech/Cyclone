@@ -1,5 +1,3 @@
-<drawables>
+<resources>
     <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
-    <bitmap id="LogoMain" filename="logo_garmin_main.png"/>
-    <bitmap id="LogoAod" filename="logo_garmin_aod.png"/>
-</drawables>
+</resources>

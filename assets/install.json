@@ -1,0 +1,14 @@
+{
+  "deviceNamePattern": "epix",
+  "garminFolder": "GARMIN",
+  "appsFolder": "APPS",
+  "deviceInfoFile": "GarminDevice.xml",
+  "installedFile": "Cyclone.prg",
+  "mtpInstalledNames": [
+    "Cyclone.prg",
+    "Cyclone"
+  ],
+  "computerShellNamespace": 17,
+  "copyFlags": 16,
+  "copyWaitSeconds": 3
+}

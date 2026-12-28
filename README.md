@@ -1,30 +1,123 @@
-**English** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md)
+**English** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [简体中文](README.zh.md)
 
-# Epix Ocean
-
-## Who is it for?
-
-Epix Ocean is designed for anglers, sailors, boaters, and tourists, and anyone who spends a lot of time outdoors and keeps an eye on wind and atmospheric pressure. It is also for people who want their heart rate and notifications on the same screen as the time and weather.
-
-## Overview
+# Cyclone
 
 A dark ocean-themed watch face for Garmin watches with round AMOLED displays. It shows the time, date, wind, weather, atmospheric pressure, heart rate, battery level, and notifications.
 
-**[Open the interactive demo](https://steael-tech.github.io/EpixOcean/demo/?lang=en)**
+Cyclone is designed for anglers, sailors, boaters, and tourists, and anyone who spends a lot of time outdoors and keeps an eye on wind and atmospheric pressure. It is also for people who want their heart rate and notifications on the same screen as the time and weather.
 
-**[Download for Garmin epix (Gen 2) 47 mm](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2.prg)** · [All releases and other models](https://github.com/steael-tech/EpixOcean/releases/latest)
+**[Open the interactive demo](https://steael-tech.github.io/Cyclone/demo/)** · **[Go to installation](#installation)**
 
 | Main screen | Dimmed screen |
 |---|---|
 | <img src="docs/images/eng-main.png" width="320" alt="Main screen"> | <img src="docs/images/eng-aod.png" width="320" alt="Dimmed screen"> |
 
-The dimmed screen is used in always-on mode. It has a black background and muted colors, shows a large GARMIN logo, the time without seconds, and a line with the date, heart rate, and pressure. Its elements shift slightly to help protect the AMOLED display from burn-in.
+The dimmed screen is used in always-on mode. It has a black background and muted colors, shows the large text CYCLONE by default, the time without seconds, and a line with the date, heart rate, and pressure. Its elements shift slightly to help protect the AMOLED display from burn-in.
+
+*The watch face images are rendered previews using the same graphics and fonts as the watch face, with sample data.*
+
+<a id="installation"></a>
+## Installation
+
+You need a computer and a Garmin USB charging cable that transfers data. Download one ready-to-use file for your watch. There is nothing to unzip.
+
+![Cyclone installation diagram](docs/images/install-en.png)
+
+*Installation diagram, not a screenshot of a computer.*
+
+### 1. Find your watch model
+
+1. Open the **Garmin Connect** app on your phone.
+2. Tap **More** at the bottom right, then open **Garmin Devices**.
+3. Select your watch and check its name.
+4. Check the exact model and case size on the watch box or your purchase receipt. Look for the word **Pro** and the size: **42, 47 or 51 mm**.
+5. If you still do not know the model, hold **MENU** (the middle button on the left) on the watch and select **System → About**. The information there can help Garmin Support identify your model.
+
+### 2. Download the file for your watch
+
+Click one link, next to your model:
+
+| Your watch | Download |
+|---|---|
+| Garmin epix (Gen 2) 47 mm | [Download: Cyclone-epix2.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2.prg) |
+| Garmin epix Pro (Gen 2) 42 mm | [Download: Cyclone-epix2pro42mm.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2pro42mm.prg) |
+| Garmin epix Pro (Gen 2) 47 mm | [Download: Cyclone-epix2pro47mm.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2pro47mm.prg) |
+| Garmin epix Pro (Gen 2) 51 mm | [Download: Cyclone-epix2pro51mm.prg](https://github.com/steael-tech/Cyclone/releases/latest/download/Cyclone-epix2pro51mm.prg) |
+
+The file is saved on your computer, usually in the **Downloads** folder. Its name ends in **.prg**.
+
+### 3. Copy the file to your watch
+
+Connect one end of the Garmin cable to the contacts on the back of the watch and the other end to a USB port on your computer. The watch contacts must be dry.
+
+#### Windows
+
+1. Open **File Explorer**: click the folder icon on the taskbar or press **Windows + E**.
+2. Select **This PC** on the left.
+3. Open the device named after your Garmin watch.
+4. If you see **Internal Storage** or **Primary**, open it. Then open **GARMIN → APPS**.
+5. In **Downloads**, right-click the Cyclone file and select **Copy**.
+6. Go back to **GARMIN/APPS**, right-click an empty area and select **Paste**.
+7. If you cannot see file endings, in Windows 11 select **View → Show → File name extensions** in File Explorer. In Windows 10, open the **View** tab and enable **File name extensions**.
+
+#### Mac
+
+1. Open **Finder**. If the watch appears there, open it and drag the downloaded file into **GARMIN → APPS**.
+2. If the watch does not appear, use a Windows computer, as Garmin recommends: macOS has limited support for transferring files to these watches.
+3. Another option is to install Cyclone through the **Connect IQ Store** app on a phone, once the watch face is available in that store.
+
+### 4. Safely disconnect the watch
+
+1. **Windows:** click the arrow for hidden icons at the bottom right of the screen. Right-click the Safely Remove Hardware icon and select **Eject GARMIN** or eject your device. Wait for the message saying it is safe to remove the hardware.
+2. If there is no eject option, this can happen with Garmin watches. Unplug the cable only after copying has completely finished.
+3. **Mac:** if the watch appears in Finder, click the eject icon next to it. If it does not appear in Finder, unplug the cable after copying finishes.
+4. Unplug the cable and wait a few seconds for the watch to install the watch face.
+
+### 5. Select Cyclone on your watch
+
+1. Show the current time on your watch.
+2. Hold **MENU**, the middle button on the left.
+3. Select **Watch Face**.
+4. Use **UP** and **DOWN** to find **Cyclone**.
+5. Press **START** (the upper button on the right).
+6. Select **Apply**.
+
+### How to update the watch face
+
+1. Download the new file for the same model using the link above.
+2. Connect the watch and open **GARMIN/APPS**.
+3. Copy the new file into this folder and choose **Replace the file** if the computer asks.
+4. If the browser saved the new file with an addition such as **(1)**, delete only the previous Cyclone file from the watch, then copy the new one.
+5. Safely disconnect the watch and select **Cyclone**.
+
+If this watch face was previously installed under its old name, save a copy of the old **EpixOcean.prg** file on your computer and delete **EpixOcean.prg** from **GARMIN/APPS** to avoid having two copies.
+
+### How to remove the watch face
+
+1. Select another watch face on the watch: hold **MENU**, open **Watch Face** and select another watch face.
+2. Connect the watch to the computer and open **GARMIN/APPS**.
+3. Delete only the Cyclone file that you copied there. Do not delete other files.
+4. Safely disconnect the watch.
+
+### If Cyclone does not appear
+
+1. Check that the file is in **GARMIN/APPS**, not directly in **GARMIN** or another folder.
+2. Check that you downloaded the file for your model. If it is wrong, delete that file from the watch and copy the correct one.
+3. Check the end of the file name: it must be **.prg**, without **.zip** or **.txt** after it. Download the file again using the direct link.
+4. Make sure there is only one Cyclone file on the watch and no previous version of this watch face.
+5. If the computer does not detect the watch, reconnect the cable, try another USB port or try another Garmin cable that transfers data.
+6. If the computer still does not detect the watch, unplug the cable. On the watch, hold **MENU**, open **System** and check that **USB Mode** is set to **MTP**. Then reconnect the watch.
+7. Restart the watch: hold **LIGHT** (the upper button on the left) and select **Power Off**. Then press **LIGHT** to turn the watch on again.
+8. If the watch shows an **IQ!** icon, delete the Cyclone file from the watch and install the file for your model again.
+9. If nothing helps, contact the author through [GitHub](https://github.com/steael-tech/Cyclone/issues) and include your watch model.
+
+Official Garmin instructions: [epix (Gen 2) manual](https://www8.garmin.com/manuals/webhelp/GUID-E5C62F3F-DCE3-4197-8CA5-E419B2A55D12/EN-US/epix_(Gen_2)_Series_OM_EN-US.pdf) · [connecting to Windows](https://support.garmin.com/en-US/?faq=BAoGNOOLURAVh0AatVJiv5) · [safe disconnection](https://support.garmin.com/en-US/?faq=oboLdLIfkY8cuY6jauRem7).
 
 ## On the wrist
 
 <img src="docs/images/wrist-main.jpg" width="420" alt="Demo visualization of the main screen on the wrist"> <img src="docs/images/wrist-aod.jpg" width="420" alt="Demo visualization of the dimmed screen on the wrist">
 
-*Demo visualization, not a photograph of an actual device. The watch face images are screenshots from the Connect IQ simulator.*
+*Demo visualization, not a photograph of an actual device.*
 
 ## Screen guide
 
@@ -51,7 +144,7 @@ Colors are calculated from the original wind speed before conversion. From 9 m/s
 
 ### Notifications
 
-When a new notification arrives, an orange envelope and the notification count replace the heart and heart rate. Press and hold the lower-left column to open notifications. After they open successfully, the heart rate returns. The envelope appears again when the notification count increases. Counts above 99 are shown as `99+`.
+When a new notification arrives, an orange envelope and the notification count replace the heart and heart rate. After they open successfully, the heart rate returns. The envelope appears again when the notification count increases. Counts above 99 are shown as `99+`.
 
 ### Controls
 
@@ -67,9 +160,19 @@ Wake the watch so that the main screen is active. **Touch and hold** the desired
 
 These shortcuts are disabled on the dimmed screen.
 
+## Custom text above the time
+
+**You can enter any text of your own.**
+
+- **Garmin Connect:** open **More → Garmin Devices**, select your watch, then **Activities & Applications**. Open the watch face category, select **Cyclone**, and open **Settings**.
+- **Garmin Express:** connect your watch to the computer, select the device, and open **IQ Apps**. Right-click **Cyclone** and select **Settings**.
+- **Connect IQ Store:** open **Device → My Watch Faces → Cyclone → Settings**.
+
+Enter your text in **Custom text**, save, and sync the watch. Latin and Cyrillic letters are supported. Long text is automatically reduced to fit. Clear the field to restore **CYCLONE**. Turn on **Hide text** to hide the text on both the main and dimmed screens; turn it off to show the text again.
+
 ## Languages
 
-The watch face automatically follows the watch's system language, including weekdays, cardinal directions, and units:
+The watch face automatically follows the watch's system language, including weekdays and cardinal directions:
 
 - English (default and fallback)
 - Русский
@@ -78,10 +181,13 @@ The watch face automatically follows the watch's system language, including week
 - Español
 - Italiano
 - Português
+- 日本語
+- 한국어
+- 简体中文
 
 If the watch uses another language, the watch face displays English.
 
-<img src="docs/images/rus-main.png" width="200" alt="Russian"> <img src="docs/images/deu-main.png" width="200" alt="German"> <img src="docs/images/fre-main.png" width="200" alt="French"> <img src="docs/images/spa-main.png" width="200" alt="Spanish">
+<img src="docs/images/deu-main.png" width="180" alt="Deutsch"> <img src="docs/images/fre-main.png" width="180" alt="Français"> <img src="docs/images/spa-main.png" width="180" alt="Español"> <img src="docs/images/jpn-main.png" width="180" alt="日本語"> <img src="docs/images/kor-main.png" width="180" alt="한국어"> <img src="docs/images/zhs-main.png" width="180" alt="简体中文"> <img src="docs/images/rus-main.png" width="180" alt="Русский">
 
 ## Units of measure
 
@@ -91,64 +197,50 @@ If the watch uses another language, the watch face displays English.
 | United States | °F | mph | inHg |
 | United Kingdom | °C | mph | hPa |
 
-By default, the watch face uses **Automatic** mode and reads the watch's unit settings, independently of the language:
+By default, the watch face uses **Automatic** mode and reads the watch's temperature and speed settings, independently of the language.
 
-- Temperature follows the watch's temperature setting.
-- Wind follows the watch's speed setting.
-- Garmin Connect IQ does not provide the watch's pressure-unit setting. If distance or speed is set to statute units, pressure is shown in inHg when temperature is in Fahrenheit, and in hPa when temperature is in Celsius. Otherwise, pressure is shown in mmHg.
+Garmin Connect IQ does not provide the watch's pressure-unit setting. If distance or speed is set to statute units, pressure is shown in inHg when temperature is in Fahrenheit, and in hPa when temperature is in Celsius. Otherwise, pressure is shown in mmHg.
 
 To choose a fixed set, open the watch face settings in Garmin Connect or the Connect IQ app and select **Units of measure**: Automatic, United States, United Kingdom, or Metric. Availability of these settings for a manually installed watch face depends on Garmin's apps.
 
-The watch face shows temperature with a degree sign and pressure without a unit label, preserving its original design. Wind speed is always shown with its unit. The same pressure units are used on the main and dimmed screens.
+Temperature is shown with a degree sign, pressure without a unit label, and wind speed always with its unit.
 
 <img src="docs/images/eng-main.png" width="240" alt="Metric units"> <img src="docs/images/us-main.png" width="240" alt="United States units"> <img src="docs/images/uk-main.png" width="240" alt="United Kingdom units">
 
 *From left to right: metric, United States, United Kingdom.*
 
-## Tested watches
+## Supported watches
 
-The layout scales to the screen size. These models were built and checked in the Connect IQ simulator:
+The layout scales to the screen size. This watch face supports the following models. Download links are in the [installation section](#installation).
 
-| Watch | Screen | Download |
-|---|---|---|
-| Garmin epix (Gen 2) 47 mm | 416 × 416 | [EpixOcean-epix2.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2.prg) |
-| Garmin epix Pro (Gen 2) 42 mm | 390 × 390 | [EpixOcean-epix2pro42mm.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2pro42mm.prg) |
-| Garmin epix Pro (Gen 2) 47 mm | 416 × 416 | [EpixOcean-epix2pro47mm.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2pro47mm.prg) |
-| Garmin epix Pro (Gen 2) 51 mm | 454 × 454 | [EpixOcean-epix2pro51mm.prg](https://github.com/steael-tech/EpixOcean/releases/latest/download/EpixOcean-epix2pro51mm.prg) |
+| Watch | Screen |
+| --- | --- |
+| Garmin epix (Gen 2) 47 mm | 416 × 416 |
+| Garmin epix Pro (Gen 2) 42 mm | 390 × 390 |
+| Garmin epix Pro (Gen 2) 47 mm | 416 × 416 |
+| Garmin epix Pro (Gen 2) 51 mm | 454 × 454 |
 
 | 390 × 390 | 416 × 416 | 454 × 454 |
 |---|---|---|
 | <img src="docs/images/epix2pro42mm-main.png" width="240" alt="390 × 390"> | <img src="docs/images/eng-main.png" width="240" alt="416 × 416"> | <img src="docs/images/epix2pro51mm-main.png" width="240" alt="454 × 454"> |
 
-## Installation
-
-1. Download the `.prg` file for **your exact watch model** from the table above.
-2. Connect the watch to your computer with a USB cable.
-3. Open the watch storage and copy the `.prg` file into **`GARMIN/APPS`**.
-4. Safely disconnect the watch.
-5. Select **Epix Ocean** from the watch faces on your watch.
-
-To remove it, delete the same `.prg` file from `GARMIN/APPS`.
-
-## Building from source
+## For developers: building from source
 
 Install the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and the device profiles for the models you need. Create your own developer signing key and save it as `developer_key.der` in the project directory. Never publish this key.
 
 - Windows: `powershell -ExecutionPolicy Bypass -File build.ps1 -Device epix2`
 - Linux/macOS: `./build.sh epix2`
 
-The generated resources are included in the repository, so you can build without regenerating them. To regenerate fonts and logos, install Pillow and fontTools, set `EPIXOCEAN_FONT_DIR` to a directory containing the fonts listed in `assets/generation.json`, and run `python3 scripts/generate_assets.py`. Then run `python3 scripts/generate_demo.py` to update the web demo.
-
-## Custom watch faces
-
-Want a watch face made for you? The author, based in Kazakhstan, creates **custom Garmin watch faces to order**, with any design and features you need. Contact: [steael-tech on GitHub](https://github.com/steael-tech).
+The generated resources are included in the repository, so you can build without regenerating them. To regenerate fonts, install Pillow and fontTools, set `CYCLONE_FONT_DIR` to a directory containing the fonts listed in `assets/generation.json`, and run `python3 scripts/generate_assets.py`. Then run `python3 scripts/generate_demo.py` to update the web demo.
 
 ## Author
 
 Roman — [steael-tech](https://github.com/steael-tech), Kazakhstan.
 
+Want a watch face made for you? The author creates **custom Garmin watch faces to order**, with any design and features you need. Contact: [steael-tech on GitHub](https://github.com/steael-tech).
+
 ## Fonts
 
-The bitmap fonts are derived from Barlow Condensed, Barlow Semi Condensed and Roboto Condensed, distributed under the SIL Open Font License 1.1.
+The bitmap fonts are derived from Barlow Condensed, Barlow Semi Condensed, Roboto Condensed, Montserrat and Noto Sans CJK, distributed under the SIL Open Font License 1.1.
 
-[Barlow](third-party/Barlow-OFL.txt) · [Roboto Condensed](third-party/RobotoCondensed-OFL.txt)
+[Barlow](third-party/Barlow-OFL.txt) · [Roboto Condensed](third-party/RobotoCondensed-OFL.txt) · [Liberation Sans](third-party/LiberationSans-OFL.txt) · [Montserrat](third-party/Montserrat-OFL.txt) · [Noto Sans CJK](third-party/NotoSansCJK-OFL.txt)

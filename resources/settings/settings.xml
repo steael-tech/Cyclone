@@ -8,4 +8,12 @@
             <listEntry value="3">@Strings.UnitsMetric</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.captionText" title="@Strings.CaptionTitle"
+        prompt="@Strings.CaptionPrompt">
+        <settingConfig type="alphaNumeric" required="false"/>
+    </setting>
+    <setting propertyKey="@Properties.hideCaption" title="@Strings.HideCaptionTitle"
+        prompt="@Strings.HideCaptionPrompt">
+        <settingConfig type="boolean"/>
+    </setting>
 </settings>

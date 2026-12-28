@@ -4,21 +4,13 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Epix Ocean — Interactive demo</title>
+<title>Cyclone — Interactive demo</title>
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{
- color-scheme:dark;
- --bg:#06151b;
- --panel:#0b222b;
- --line:#1d414c;
- --text:#e8f1f5;
- --muted:#a5bec6;
- --accent:#00e5d4;
-}
 *{box-sizing:border-box}
 body{
  margin:0;
- background:radial-gradient(circle at 20% 0,#0d303b,var(--bg) 55%);
+ background:radial-gradient(circle at 20% 0,var(--headerGlow),var(--bg) 55%);
  color:var(--text);
  font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -31,31 +23,32 @@ header{
  flex-wrap:wrap;
  border-bottom:1px solid var(--line);
 }
-h1{margin:0;font-size:28px}header p{margin:3px 0 0;color:var(--muted)}
+h1{margin:0;font-size:28px;color:var(--accent);letter-spacing:.03em}
+header p{margin:3px 0 0;color:var(--muted)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 a{color:var(--accent)}
 button,select,input{font:inherit}
 button,select{
- background:#102f39;
+ background:var(--control);
  color:var(--text);
- border:1px solid #315763;
+ border:1px solid var(--controlBorder);
  border-radius:8px;
  padding:8px 11px;
  cursor:pointer;
 }
 button[aria-pressed=true]{
  background:var(--accent);
- color:#032025;
+ color:var(--activeText);
  border-color:var(--accent);
  font-weight:650;
 }
 button:focus-visible,select:focus-visible,input:focus-visible{
- outline:3px solid #ff9b3d;
+ outline:3px solid var(--focus);
  outline-offset:2px;
 }
 main{
  display:grid;
- grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);
+ grid-template-columns:minmax(0,1fr) minmax(300px,1fr);
  gap:24px;
  align-items:start;
 }
@@ -66,7 +59,7 @@ main{
  aspect-ratio:4/3;
  overflow:hidden;
  border-radius:16px;
- background:#000;
+ background:var(--black);
  border:1px solid var(--line);
 }
 .stage img{display:block;width:100%;height:100%}
@@ -84,14 +77,14 @@ canvas{
  display:flex;
  align-items:center;
  justify-content:center;
- background:radial-gradient(circle,#15313a,#061016);
+ background:radial-gradient(circle,var(--plainGlow),var(--plainBackground));
 }
 .stage.plain img{display:none}
 .stage.plain canvas{
  position:static;
  width:auto;
  height:88%;
- box-shadow:0 0 0 12px #202629,0 0 0 15px #596267;
+ box-shadow:0 0 0 12px var(--bezelInner),0 0 0 15px var(--bezelOuter);
 }
 figure{margin:0}figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -103,17 +96,41 @@ figure{margin:0}figcaption{color:var(--muted);font-size:14px;margin-top:10px}
  display:grid;
  gap:16px;
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.grid>label{min-width:0}
+.grid>.wide{grid-column:1/-1}
+.choices{grid-template-columns:minmax(0,1fr);gap:8px}
+.choices>label,.inline{
+ grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+ align-items:center;
+ gap:12px;
+}
+@media(min-width:1201px){
+ .choices{
+   grid-template-columns:max-content minmax(0,1fr);
+   column-gap:12px;
+ }
+ .choices>label{
+   grid-column:1/-1;
+   grid-template-columns:subgrid;
+ }
+}
 label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 select{width:100%;color:var(--text)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-.rangehead{display:flex;justify-content:space-between;gap:8px;color:var(--text)}
+.rangehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;color:var(--text)}
 .check{display:flex;align-items:center;gap:10px;color:var(--text)}
 hr{border:0;border-top:1px solid var(--line);width:100%;margin:0}
 #message{min-height:24px;color:var(--accent);font-size:14px}
 footer{padding-top:0;color:var(--muted);font-size:14px}
+@media(min-width:851px) and (max-width:1200px){
+ main{grid-template-columns:minmax(0,4fr) minmax(300px,5fr)}
+ .choices>label,.inline{grid-template-columns:minmax(0,1fr);gap:6px}
+}
 @media(max-width:850px){
  main{grid-template-columns:1fr}
+ .choices>label,.inline{grid-template-columns:minmax(0,1fr);gap:6px}
+ .panel{padding:16px 12px}
  .visual{position:static}
  header,main,footer{padding:14px}
 }
@@ -121,7 +138,7 @@ footer{padding-top:0;color:var(--muted);font-size:14px}
 </head>
 <body>
 <header>
-<div><h1>Epix Ocean</h1><p data-t="subtitle"></p></div>
+<div><h1>Cyclone</h1><p id="subtitle" data-t="subtitle"></p></div>
 <nav id="uiLang" aria-label="Language"></nav>
 </header>
 <main>
@@ -134,59 +151,42 @@ footer{padding-top:0;color:var(--muted);font-size:14px}
 <figure>
 <div class="stage" id="stage">
 <img src="assets/wrist.jpg" alt="">
-<canvas id="watch" aria-label="Epix Ocean"></canvas>
+<canvas id="watch" aria-label="Cyclone"></canvas>
 </div>
 <figcaption data-t="caption"></figcaption>
+<figcaption data-t="captionNote"></figcaption>
 </figure>
 <p id="message" aria-live="polite"></p>
 </section>
 <section class="panel">
-<div class="grid">
-<label><span data-t="watchLang"></span><select id="lang">
-<option value="eng">English</option><option value="rus">Русский</option>
-<option value="deu">Deutsch</option><option value="fre">Français</option>
-<option value="spa">Español</option><option value="ita">Italiano</option>
-<option value="por">Português</option>
-</select></label>
-<label><span data-t="units"></span><select id="units">
-<option value="metric"></option><option value="us"></option><option value="uk"></option>
-</select></label>
-<label><span data-t="size"></span><select id="size">
-<option value="390">epix Pro (Gen 2) 42 mm — 390 × 390</option>
-<option value="416">epix (Gen 2) / epix Pro 47 mm — 416 × 416</option>
-<option value="454">epix Pro (Gen 2) 51 mm — 454 × 454</option>
-</select></label>
-<label><span data-t="time"></span><select id="time">
-<option value="24">24 h</option><option value="12">12 h</option>
-</select></label>
+<div class="grid choices">
+<label><span data-t="watchLang"></span><select id="lang"></select></label>
+<label><span data-t="units"></span><select id="units"></select></label>
+<label><span data-t="size"></span><select id="size"></select></label>
+<label><span data-t="time"></span><select id="time"></select></label>
 </div>
 <hr>
 <label><span class="rangehead">
 <span data-t="wind"></span><output id="windOut"></output></span>
-<input type="range" id="wind" min="0" max="35" step="1"></label>
+<input type="range" id="wind"></label>
 <label><span class="rangehead">
 <span data-t="direction"></span><output id="bearingOut"></output></span>
-<input type="range" id="bearing" min="0" max="359" step="1"></label>
+<input type="range" id="bearing"></label>
 <div class="grid">
-<label><span data-t="weather"></span><select id="weather">
-<option value="clear"></option><option value="partly"></option><option value="cloudy"></option>
-<option value="rain"></option><option value="snow"></option><option value="storm"></option>
-</select></label>
+<label class="wide inline"><span data-t="weather"></span><select id="weather"></select></label>
 <label><span class="rangehead">
 <span data-t="temp"></span><output id="tempOut"></output></span>
-<input type="range" id="temp" min="-20" max="45" step="1"></label>
+<input type="range" id="temp"></label>
 <label><span class="rangehead">
 <span data-t="pressure"></span><output id="pressureOut"></output></span>
-<input type="range" id="pressure" min="720" max="790" step="1"></label>
-<label><span data-t="trend"></span><select id="trend">
-<option value="-3"></option><option value="0"></option><option value="3"></option>
-</select></label>
+<input type="range" id="pressure"></label>
+<label class="wide inline"><span data-t="trend"></span><select id="trend"></select></label>
 <label><span class="rangehead">
 <span data-t="battery"></span><output id="batteryOut"></output></span>
-<input type="range" id="battery" min="0" max="100" step="1"></label>
+<input type="range" id="battery"></label>
 <label><span class="rangehead">
 <span data-t="heart"></span><output id="heartOut"></output></span>
-<input type="range" id="heart" min="40" max="200" step="1"></label>
+<input type="range" id="heart"></label>
 </div>
 <hr>
 <div class="grid">
@@ -198,11 +198,12 @@ footer{padding-top:0;color:var(--muted);font-size:14px}
 </section>
 </main>
 <footer>
-<a href="https://github.com/steael-tech/EpixOcean" data-t="back"></a>
+<a href="https://github.com/steael-tech/Cyclone/blob/main/README.md" data-t="back">Cyclone</a>
 <p data-t="author"></p>
 </footer>
 <script src="data.js"></script>
 <script src="render.js"></script>
+<script src="locales.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
