@@ -27,7 +27,7 @@
         "file": "font_metric_md",
         "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
         "size": 30,
-        "chars": "0123456789.%-+°",
+        "chars": "0123456789.%-+° AMP",
         "bold": false
       },
       "sm": {
@@ -63,7 +63,7 @@
         "file": "font_aod_info",
         "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
         "size": 38,
-        "chars": "0123456789.- ·",
+        "chars": "0123456789.- ·AMP",
         "bold": false
       },
       "aodTimeMedium": {

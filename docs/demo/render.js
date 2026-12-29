@@ -98,6 +98,8 @@
       hours = String(hour || T.time.hoursHalfDay);
     }
     const minutes = two(now.getMinutes()), seconds = two(now.getSeconds());
+    const period = state.h24 ? F.empty
+      : (now.getHours() < T.time.hoursHalfDay ? str.TimeAm : str.TimePm);
 
     function pressureScale() {
       return state.units === 'us' ? T.units.inHgScale : 1;
@@ -171,9 +173,28 @@
       text(start, ty, tf, hours, 'aodWhite');
       text(start + hw, ty, tf, str.Colon, 'aodWhite');
       text(start + hw + cw, ty, tf, minutes, 'aodOrange');
-      const summary = date + str.AodSep + (state.missing ? missing : state.heart)
-        + str.AodSep + (state.missing ? missing : pressure(state.pressure));
-      center(c + ox, X('aod', 'infoY') + oy, 'aodInfo', summary, 'aodInfo');
+      const hrStr = state.missing ? missing : String(state.heart);
+      const pressStr = state.missing ? missing : pressure(state.pressure);
+      const infoY = X('aod', 'infoY') + oy;
+      if (state.h24) {
+        const sep = str.Space + str.AodSep + str.Space;
+        const summary = date + sep + hrStr + sep + pressStr;
+        center(c + ox, infoY, 'aodInfo', summary, 'aodInfo');
+      } else {
+        const dot = str.AodSep, gap = X('aod', 'infoSepGap12h'), dw = width(dot, 'aodInfo');
+        const parts = [period, date, hrStr, pressStr].map(part => [part, width(part, 'aodInfo')]);
+        let total = (parts.length - 1) * (gap + dw + gap);
+        for (const [, w] of parts) total += w;
+        let cur = c + ox - Math.trunc(total / 2);
+        parts.forEach(([part, w], i) => {
+          if (i > 0) {
+            text(cur, infoY, 'aodInfo', dot, 'aodInfo');
+            cur += dw + gap;
+          }
+          text(cur, infoY, 'aodInfo', part, 'aodInfo');
+          cur += w + gap;
+        });
+      }
       ctx.restore();
       return;
     }
@@ -235,6 +256,23 @@
 
     const row = X('status', 'rowY');
     const b = rect(L.status.battery), t = rect(L.status.terminal);
+    let statusBatteryX = b[0] + b[2] + X('status', 'batteryGap');
+    let sepX = X('status', 'separatorX'), statusDateX = X('status', 'dateX');
+    let periodX = statusDateX;
+    if (!state.h24) {
+      const statusGap = X('status', 'gap12h');
+      const statusBatt = (state.missing ? missing : String(state.battery)) + str.PercentSign;
+      const battW = width(statusBatt, 'md'), dateW = width(date, 'md');
+      const periodW = width(period, 'md');
+      const totalW = (t[0] + t[2] - b[0]) + statusGap + battW
+        + statusGap + statusGap + dateW + statusGap + periodW;
+      const shift = (c - Math.trunc(totalW / 2)) - b[0];
+      b[0] += shift; t[0] += shift;
+      statusBatteryX = t[0] + t[2] + statusGap;
+      sepX = statusBatteryX + battW + statusGap;
+      statusDateX = sepX + statusGap;
+      periodX = statusDateX + dateW + statusGap;
+    }
     ink('batteryTrack'); ctx.fillRect(...b); ctx.fillRect(...t);
     let batteryText = missing, batteryColor = T.battery.missingColor;
     if (!state.missing) {
@@ -266,12 +304,12 @@
     ink(batteryColor); pen('status', 'batteryBorder');
     ctx.strokeRect(b[0], b[1], b[2] - 1, b[3] - 1);
     ctx.fillRect(...t);
-    text(b[0] + b[2] + X('status', 'batteryGap'), row, 'md', batteryText + str.PercentSign,
-      batteryColor);
+    text(statusBatteryX, row, 'md', batteryText + str.PercentSign, batteryColor);
     ink('divider'); pen('common', 'line');
-    const sepX = X('status', 'separatorX'), sepH = X('status', 'separatorHalf');
+    const sepH = X('status', 'separatorHalf');
     line(sepX, row - sepH, sepX, row + sepH);
-    text(X('status', 'dateX'), row, 'md', date, 'date');
+    text(statusDateX, row, 'md', date, 'date');
+    if (!state.h24) text(periodX, row, 'md', period, L.status.periodColor);
 
     const hw = width(hours, 'time'), cw = width(str.Colon, 'time'), mw = width(minutes, 'time');
     const sw = width(seconds, 'sec'), gap = X('time', 'secondsGap');

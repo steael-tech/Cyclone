@@ -110,7 +110,9 @@
       0.240385,
       0.064904
     ],
-    "batteryBorder": 0.003606
+    "batteryBorder": 0.003606,
+    "gap12h": 0.014423,
+    "periodColor": "orange"
   },
   "time": {
     "y": 0.418269,
@@ -780,7 +782,8 @@
       "aodTimeMedium": 0.480769,
       "aodTimeWide": 0.432692,
       "aodTimeWidest": 0.396635
-    }
+    },
+    "infoSepGap12h": 0.012019
   },
   "weekday": {
     "y": 0.370192,

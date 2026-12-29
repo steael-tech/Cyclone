@@ -26,6 +26,12 @@ class CycloneView extends WatchUi.WatchFace {
     private var mCaption as CycloneCaption;
     private var mFonts as Dictionary<String, Graphics.FontType>;
     private var mHits as Dictionary<String, Array<Number>>;
+    private var mStatusBattery as Array<Number>;
+    private var mStatusTerminal as Array<Number>;
+    private var mDefaultBatteryHit as Array<Number>;
+    private var mDefaultDateHit as Array<Number>;
+    private var mAodParts as Array<String>;
+    private var mAodWidths as Array<Number>;
     private var mPressureCache as Dictionary?;
     private var mPressureMinute as Number? = null;
 
@@ -37,6 +43,12 @@ class CycloneView extends WatchUi.WatchFace {
         mNotifications = new CycloneNotifications(mCfg);
         mFonts = {} as Dictionary<String, Graphics.FontType>;
         mHits = {} as Dictionary<String, Array<Number>>;
+        mStatusBattery = [] as Array<Number>;
+        mStatusTerminal = [] as Array<Number>;
+        mDefaultBatteryHit = [] as Array<Number>;
+        mDefaultDateHit = [] as Array<Number>;
+        mAodParts = ["", "", "", ""] as Array<String>;
+        mAodWidths = [0, 0, 0, 0] as Array<Number>;
     }
 
     function onLayout(dc as Graphics.Dc) as Void {
@@ -80,6 +92,10 @@ class CycloneView extends WatchUi.WatchFace {
 
         mHits["weather"] = toPixelRect(mCfg.larr("columns", "weatherHit"));
         mHits["pressure"] = toPixelRect(mCfg.larr("columns", "pressureHit"));
+        mStatusBattery = toPixelRect(mCfg.larr("status", "battery"));
+        mStatusTerminal = toPixelRect(mCfg.larr("status", "terminal"));
+        mDefaultBatteryHit = toPixelRect(mCfg.larr("status", "batteryHit"));
+        mDefaultDateHit = toPixelRect(mCfg.larr("status", "dateHit"));
         mHits["battery"] = toPixelRect(mCfg.larr("status", "batteryHit"));
         mHits["date"] = toPixelRect(mCfg.larr("status", "dateHit"));
     }
@@ -199,7 +215,7 @@ class CycloneView extends WatchUi.WatchFace {
         }
 
         drawOuterRing(dc, clockTime.sec, weatherInfo);
-        drawStatusRow(dc, nowInfo, readBatteryPercent());
+        drawStatusRow(dc, clockTime, nowInfo, readBatteryPercent());
         drawMainTime(dc, clockTime, nowInfo);
         drawColumns(dc, hr, weatherInfo, pressureInfo);
     }
@@ -362,55 +378,112 @@ class CycloneView extends WatchUi.WatchFace {
         }
     }
 
-    private function drawStatusRow(dc as Graphics.Dc,
+    private function copyRect(dst as Array<Number>, src as Array<Number>) as Void {
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+    }
+
+    private function drawStatusRow(dc as Graphics.Dc, clockTime as System.ClockTime,
             info as Gregorian.Info, battery as Number?) as Void {
         var row = y("status", "rowY");
-        var b = toPixelRect(mCfg.larr("status", "battery"));
-        var t = toPixelRect(mCfg.larr("status", "terminal"));
-        ink(dc, mCfg.color("batteryTrack"));
-        dc.fillRectangle(b[0], b[1], b[2], b[3]);
-        dc.fillRectangle(t[0], t[1], t[2], t[3]);
+        var bX = mStatusBattery[0];
+        var bY = mStatusBattery[1];
+        var bW = mStatusBattery[2];
+        var bH = mStatusBattery[3];
+        var tX = mStatusTerminal[0];
+        var tY = mStatusTerminal[1];
+        var tW = mStatusTerminal[2];
+        var tH = mStatusTerminal[3];
 
-        var batteryText = mCfg.str("noData");
+        var batteryText = (battery != null) ? num(battery) : mCfg.str("noData");
+        var batteryLabel = batteryText + mCfg.str("pct");
+        var dateLabel = dateText(info);
         var batteryColor = mCfg.resolveBatteryColor(battery);
+
+        var battTextX = bX + bW + px(mCfg.lf("status", "batteryGap"));
+        var sepX = x("status", "separatorX");
+        var dateX = x("status", "dateX");
+        var period = "";
+        var periodX = dateX;
+
+        var battHit = mHits["battery"];
+        var dateHit = mHits["date"];
+        if (mIs24Hour) {
+            if (battHit != null) { copyRect(battHit, mDefaultBatteryHit); }
+            if (dateHit != null) { copyRect(dateHit, mDefaultDateHit); }
+        } else {
+            var gap = size("status", "gap12h");
+            period = periodText(clockTime.hour);
+            var battW = widthOf(dc, batteryLabel, "md");
+            var dateW = widthOf(dc, dateLabel, "md");
+            var periodW = widthOf(dc, period, "md");
+            var totalW = (tX + tW - bX) + gap + battW + gap + gap + dateW + gap + periodW;
+            var shift = (mCx - totalW / 2) - bX;
+            var leftPad = bX - mDefaultBatteryHit[0];
+            var sepPad = sepX - (mDefaultBatteryHit[0] + mDefaultBatteryHit[2]);
+            bX += shift;
+            tX += shift;
+            battTextX = tX + tW + gap;
+            sepX = battTextX + battW + gap;
+            dateX = sepX + gap;
+            periodX = dateX + dateW + gap;
+            if (battHit != null) {
+                battHit[0] = bX - leftPad;
+                battHit[1] = mDefaultBatteryHit[1];
+                battHit[2] = (sepX - sepPad) - battHit[0];
+                battHit[3] = mDefaultBatteryHit[3];
+            }
+            if (dateHit != null) {
+                dateHit[0] = sepX + sepPad;
+                dateHit[1] = mDefaultDateHit[1];
+                dateHit[2] = (periodX + periodW + leftPad) - dateHit[0];
+                dateHit[3] = mDefaultDateHit[3];
+            }
+        }
+
+        ink(dc, mCfg.color("batteryTrack"));
+        dc.fillRectangle(bX, bY, bW, bH);
+        dc.fillRectangle(tX, tY, tW, tH);
+
         if (battery != null) {
-            batteryText = num(battery);
-            var fillW = Math.round(b[2].toFloat() * battery / mCfg.ti("battery",
+            var fillW = Math.round(bW.toFloat() * battery / mCfg.ti("battery",
                     "maxPercent")).toNumber();
             if (mCfg.batteryUsesGradient(battery)) {
                 var gradient = mCfg.batteryGradient();
                 var steps = gradient.size();
                 for (var i = 0; i < steps; i++) {
-                    var startX = (i * b[2]) / steps;
-                    var endX = ((i + 1) * b[2]) / steps;
+                    var startX = (i * bW) / steps;
+                    var endX = ((i + 1) * bW) / steps;
                     if (startX >= fillW) { break; }
                     if (endX > fillW) { endX = fillW; }
                     if (endX > startX) {
                         ink(dc, gradient[i]);
-                        dc.fillRectangle(b[0] + startX, b[1], endX - startX, b[3]);
+                        dc.fillRectangle(bX + startX, bY, endX - startX, bH);
                     }
                 }
             } else if (fillW > 0) {
                 ink(dc, batteryColor);
-                dc.fillRectangle(b[0], b[1], fillW, b[3]);
+                dc.fillRectangle(bX, bY, fillW, bH);
             }
         }
         ink(dc, batteryColor);
         pen(dc, "status", "batteryBorder");
-        dc.drawRectangle(b[0], b[1], b[2], b[3]);
-        dc.fillRectangle(t[0], t[1], t[2], t[3]);
+        dc.drawRectangle(bX, bY, bW, bH);
+        dc.fillRectangle(tX, tY, tW, tH);
 
-        batteryText += mCfg.str("pct");
-        text(dc, b[0] + b[2] + px(mCfg.lf("status", "batteryGap")), row,
-                "md", batteryText, batteryColor, Graphics.TEXT_JUSTIFY_LEFT);
+        text(dc, battTextX, row, "md", batteryLabel, batteryColor, Graphics.TEXT_JUSTIFY_LEFT);
 
         ink(dc, mCfg.color("divider"));
         pen(dc, "common", "line");
-        var sepX = x("status", "separatorX");
         var sepH = px(mCfg.lf("status", "separatorHalf"));
         dc.drawLine(sepX, row - sepH, sepX, row + sepH);
-        text(dc, x("status", "dateX"), row, "md",
-                dateText(info), mCfg.color("date"), Graphics.TEXT_JUSTIFY_LEFT);
+        text(dc, dateX, row, "md", dateLabel, mCfg.color("date"), Graphics.TEXT_JUSTIFY_LEFT);
+        if (!mIs24Hour) {
+            text(dc, periodX, row, "md", period,
+                    mCfg.color(mCfg.ls("status", "periodColor")), Graphics.TEXT_JUSTIFY_LEFT);
+        }
     }
 
     private function drawMainTime(dc as Graphics.Dc, clockTime as System.ClockTime,
@@ -729,10 +802,47 @@ class CycloneView extends WatchUi.WatchFace {
                 mCfg.color("aodOrange"), Graphics.TEXT_JUSTIFY_LEFT);
 
         var pressure = pressureInfo[:currentMmHg] as Float?;
-        var sep = mCfg.str("aodSep");
-        var summary = dateText(info) + sep + (hr != null ? num(hr) : mCfg.str("noData")) + sep
-            + (pressure != null ? mUnits.pressure(pressure) : mCfg.str("noData"));
-        center(dc, mCx + ox, y("aod", "infoY") + oy, "aodInfo", summary, mCfg.color("aodInfo"));
+        var dateStr = dateText(info);
+        var hrStr = (hr != null) ? num(hr) : mCfg.str("noData");
+        var pressStr = (pressure != null) ? mUnits.pressure(pressure) : mCfg.str("noData");
+        var infoY = y("aod", "infoY") + oy;
+        var infoColor = mCfg.color("aodInfo");
+        if (mIs24Hour) {
+            var sep = mCfg.str("aodSep");
+            var summary = dateStr + sep + hrStr + sep + pressStr;
+            center(dc, mCx + ox, infoY, "aodInfo", summary, infoColor);
+        } else {
+            drawAodInfo12h(dc, mCx + ox, infoY, periodText(clockTime.hour),
+                    dateStr, hrStr, pressStr, infoColor);
+        }
+    }
+
+    private function drawAodInfo12h(dc as Graphics.Dc, cx as Number, ty as Number,
+            period as String, dateStr as String, hrStr as String, pressStr as String,
+            infoColor as Number) as Void {
+        var dot = mCfg.str("aodDot");
+        var gap = size("aod", "infoSepGap12h");
+        var dw = widthOf(dc, dot, "aodInfo");
+        mAodParts[0] = period;
+        mAodParts[1] = dateStr;
+        mAodParts[2] = hrStr;
+        mAodParts[3] = pressStr;
+        var count = mAodParts.size();
+        var total = (count - 1) * (gap + dw + gap);
+        for (var i = 0; i < count; i++) {
+            var w = widthOf(dc, mAodParts[i], "aodInfo");
+            mAodWidths[i] = w;
+            total += w;
+        }
+        var cur = cx - total / 2;
+        for (var i = 0; i < count; i++) {
+            if (i > 0) {
+                text(dc, cur, ty, "aodInfo", dot, infoColor, Graphics.TEXT_JUSTIFY_LEFT);
+                cur += dw + gap;
+            }
+            text(dc, cur, ty, "aodInfo", mAodParts[i], infoColor, Graphics.TEXT_JUSTIFY_LEFT);
+            cur += mAodWidths[i] + gap;
+        }
     }
 
     private function readBatteryPercent() as Number? {
@@ -956,6 +1066,11 @@ class CycloneView extends WatchUi.WatchFace {
     private function toPixelRect(arr as Array) as Array<Number> {
         return [posX(arr[0] as Numeric), posY(arr[1] as Numeric),
                 px(arr[2] as Numeric), px(arr[3] as Numeric)] as Array<Number>;
+    }
+
+    private function periodText(hour24 as Number) as String {
+        var halfDay = mCfg.ti("time", "hoursHalfDay");
+        return (hour24 < halfDay) ? mCfg.str("am") : mCfg.str("pm");
     }
 
     private function formatHour(hour24 as Number) as String {

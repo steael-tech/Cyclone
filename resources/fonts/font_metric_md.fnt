@@ -1,7 +1,7 @@
 info face="BarlowSemiCondensed-Regular" size=30 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
 common lineHeight=28 base=24 scaleW=512 scaleH=25 pages=1 packed=0 alphaChnl=0 redChnl=4 greenChnl=4 blueChnl=4
 page id=0 file="font_metric_md.png"
-chars count=15
+chars count=19
 char id=48 x=2 y=2 width=13 height=21 xoffset=1 yoffset=3 xadvance=15 page=0 chnl=15
 char id=49 x=17 y=2 width=6 height=21 xoffset=1 yoffset=3 xadvance=9 page=0 chnl=15
 char id=50 x=25 y=2 width=12 height=21 xoffset=1 yoffset=3 xadvance=14 page=0 chnl=15
@@ -17,3 +17,7 @@ char id=37 x=145 y=2 width=20 height=21 xoffset=2 yoffset=3 xadvance=24 page=0 c
 char id=45 x=167 y=2 width=9 height=2 xoffset=1 yoffset=14 xadvance=11 page=0 chnl=15
 char id=43 x=178 y=2 width=13 height=12 xoffset=1 yoffset=9 xadvance=14 page=0 chnl=15
 char id=176 x=193 y=2 width=11 height=10 xoffset=0 yoffset=0 xadvance=11 page=0 chnl=15
+char id=32 x=0 y=0 width=0 height=0 xoffset=0 yoffset=0 xadvance=6 page=0 chnl=15
+char id=65 x=206 y=2 width=15 height=21 xoffset=0 yoffset=3 xadvance=15 page=0 chnl=15
+char id=77 x=223 y=2 width=15 height=21 xoffset=2 yoffset=3 xadvance=19 page=0 chnl=15
+char id=80 x=240 y=2 width=13 height=21 xoffset=2 yoffset=3 xadvance=16 page=0 chnl=15

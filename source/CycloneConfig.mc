@@ -62,7 +62,12 @@ class CycloneConfig {
         mStrings["E"] = WatchUi.loadResource(Rez.Strings.CardinalE) as String;
         mStrings["S"] = WatchUi.loadResource(Rez.Strings.CardinalS) as String;
         mStrings["W"] = WatchUi.loadResource(Rez.Strings.CardinalW) as String;
-        mStrings["aodSep"] = WatchUi.loadResource(Rez.Strings.AodSep) as String;
+        var aodDot = WatchUi.loadResource(Rez.Strings.AodSep) as String;
+        var sp = WatchUi.loadResource(Rez.Strings.Space) as String;
+        mStrings["aodDot"] = aodDot;
+        mStrings["aodSep"] = sp + aodDot + sp;
+        mStrings["am"] = WatchUi.loadResource(Rez.Strings.TimeAm) as String;
+        mStrings["pm"] = WatchUi.loadResource(Rez.Strings.TimePm) as String;
         mStrings["plus"] = WatchUi.loadResource(Rez.Strings.PlusSign) as String;
         mStrings["space"] = WatchUi.loadResource(Rez.Strings.Space) as String;
         mStrings["colon"] = WatchUi.loadResource(Rez.Strings.Colon) as String;
@@ -128,6 +133,11 @@ class CycloneConfig {
 
     function icon(name as String) as Array {
         return mIcons[name] as Array;
+    }
+
+    function ls(section as String, key as String) as String {
+        var sec = mLayout[section] as Dictionary;
+        return sec[key] as String;
     }
 
     function larr(section as String, key as String) as Array {

@@ -9,7 +9,9 @@
     <string id="CardinalE">E</string>
     <string id="CardinalS">S</string>
     <string id="CardinalW">W</string>
-    <string id="AodSep" translatable="false"> · </string>
+    <string id="AodSep" translatable="false">·</string>
+    <string id="TimeAm" translatable="false">AM</string>
+    <string id="TimePm" translatable="false">PM</string>
     <string id="PlusSign" translatable="false">+</string>
     <string id="Space" translatable="false"> </string>
     <string id="Colon" translatable="false">:</string>
