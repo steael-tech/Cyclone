@@ -53,6 +53,7 @@ class CycloneConfig {
 
         mStrings["ms"] = WatchUi.loadResource(Rez.Strings.UnitMs) as String;
         mStrings["mph"] = WatchUi.loadResource(Rez.Strings.UnitMph) as String;
+        mStrings["kmh"] = WatchUi.loadResource(Rez.Strings.UnitKmh) as String;
         mStrings["minus"] = WatchUi.loadResource(Rez.Strings.MinusSign) as String;
         mStrings["deg"] = WatchUi.loadResource(Rez.Strings.DegreeSign) as String;
         mStrings["pct"] = WatchUi.loadResource(Rez.Strings.PercentSign) as String;
@@ -72,6 +73,11 @@ class CycloneConfig {
         mStrings["space"] = WatchUi.loadResource(Rez.Strings.Space) as String;
         mStrings["colon"] = WatchUi.loadResource(Rez.Strings.Colon) as String;
         mStrings["dot"] = WatchUi.loadResource(Rez.Strings.Dot) as String;
+        mStrings["slash"] = WatchUi.loadResource(Rez.Strings.Slash) as String;
+        mStrings["defaultMetricUnits"] =
+                WatchUi.loadResource(Rez.Strings.DefaultMetricUnits) as String;
+        mStrings["defaultDateFormat"] =
+                WatchUi.loadResource(Rez.Strings.DefaultDateFormat) as String;
         mStrings["launchUnavailable"] =
                 WatchUi.loadResource(Rez.Strings.LaunchUnavailable) as String;
         mStrings["overflow"] = WatchUi.loadResource(Rez.Strings.Overflow) as String;
@@ -158,6 +164,11 @@ class CycloneConfig {
     function ts(section as String, key as String) as String {
         var sec = mThresholds[section] as Dictionary;
         return sec[key] as String;
+    }
+
+    function tdict(section as String, key as String) as Dictionary {
+        var sec = mThresholds[section] as Dictionary;
+        return sec[key] as Dictionary;
     }
 
     function resolveWindColor(windSpeed as Float?) as Number {

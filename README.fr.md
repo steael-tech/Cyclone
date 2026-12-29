@@ -191,23 +191,25 @@ Si la montre utilise une autre langue, le cadran s’affiche en anglais.
 
 ## Unités de mesure
 
-| Mode | Température | Vent | Pression |
-|---|---|---|---|
-| Métrique | °C | m/s | mmHg |
-| États-Unis | °F | mph | inHg |
-| Royaume-Uni | °C | mph | hPa |
+| Mode | Température | Vent | Pression | Date |
+|---|---|---|---|---|
+| Métrique (km/h, hPa) | °C | km/h | hPa | JJ.MM (MM/JJ en JA/KO/ZH) |
+| Métrique (m/s, hPa) | °C | m/s | hPa | JJ.MM (MM/JJ en JA/KO/ZH) |
+| Métrique (m/s, mmHg) | °C | m/s | mmHg | JJ.MM (MM/JJ en JA/KO/ZH) |
+| États-Unis | °F | mph | inHg | MM/JJ |
+| Royaume-Uni | °C | mph | hPa | JJ.MM (MM/JJ en JA/KO/ZH) |
 
-Par défaut, le cadran utilise le mode **Automatique** et lit les réglages de température et de vitesse de la montre, indépendamment de la langue.
+Par défaut, le cadran utilise le mode **Automatique** et lit les réglages de température et de vitesse de la montre.
 
-Garmin Connect IQ ne fournit pas le réglage de l’unité de pression de la montre. Si la distance ou la vitesse est réglée en unités impériales, la pression s’affiche en inHg lorsque la température est en Fahrenheit, et en hPa lorsqu’elle est en Celsius. Sinon, la pression s’affiche en mmHg.
+Garmin Connect IQ ne fournit pas les réglages d’unité de pression ni de format de date de la montre. Si la distance ou la vitesse est en unités impériales, Cyclone utilise les unités américaines (°F, mph, inHg, MM/JJ) en Fahrenheit, et britanniques (°C, mph, hPa) en Celsius. Pour les réglages métriques, Cyclone choisit la valeur régionale selon la langue système : °C, m/s, mmHg en russe ; °C, m/s, hPa (avec MM/JJ) en japonais, coréen et chinois simplifié ; et °C, km/h, hPa en français, anglais et pour toutes les autres langues.
 
-Pour choisir un ensemble fixe, ouvrez les réglages du cadran dans Garmin Connect ou dans l’application Connect IQ et sélectionnez **Unités de mesure** : Automatique, États-Unis, Royaume-Uni ou Métrique. La disponibilité de ces réglages pour un cadran installé manuellement dépend des applications Garmin.
+Pour choisir un jeu fixe, ouvrez les réglages du cadran dans Garmin Connect ou l’application Connect IQ et sélectionnez **Unités de mesure**. La disponibilité de ces réglages pour une installation manuelle dépend des applications Garmin.
 
-La température s’affiche avec un signe degré, la pression sans unité et la vitesse du vent toujours avec son unité.
+La température est affichée avec le symbole degré, la pression sans unité et la vitesse du vent toujours avec son unité.
 
-<img src="docs/images/eng-main.png" width="240" alt="Unités métriques"> <img src="docs/images/us-main.png" width="240" alt="Unités des États-Unis"> <img src="docs/images/uk-main.png" width="240" alt="Unités du Royaume-Uni">
+<img src="docs/images/eng-main.png" width="240" alt="Unités métriques"> <img src="docs/images/us-main.png" width="240" alt="Unités américaines"> <img src="docs/images/uk-main.png" width="240" alt="Unités britanniques">
 
-*De gauche à droite : métrique, États-Unis, Royaume-Uni.*
+*De gauche à droite : métrique (°C, km/h, hPa), États-Unis, Royaume-Uni.*
 
 ## Montres compatibles
 

@@ -6,6 +6,8 @@
             <listEntry value="1">@Strings.UnitsUs</listEntry>
             <listEntry value="2">@Strings.UnitsUk</listEntry>
             <listEntry value="3">@Strings.UnitsMetric</listEntry>
+            <listEntry value="4">@Strings.UnitsMetricKmh</listEntry>
+            <listEntry value="5">@Strings.UnitsMetricHpa</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.captionText" title="@Strings.CaptionTitle"

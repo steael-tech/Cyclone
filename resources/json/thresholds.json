@@ -98,11 +98,74 @@
     "us": 1,
     "uk": 2,
     "metric": 3,
+    "metricKmh": 4,
+    "metricHpa": 5,
     "fahrenheitScale": 1.8,
     "fahrenheitOffset": 32,
-    "mphPerMs": 2.2369362921,
-    "paPerInHg": 3386.389,
-    "paPerHpa": 100,
-    "inHgScale": 100
+    "sets": {
+      "1": {
+        "key": "us",
+        "fahrenheit": true,
+        "windScale": 2.2369362921,
+        "windUnit": "mph",
+        "windString": "UnitMph",
+        "pressurePa": 3386.389,
+        "pressureScale": 100,
+        "pressureUnit": "inHg",
+        "dateFormat": "mdy"
+      },
+      "2": {
+        "key": "uk",
+        "fahrenheit": false,
+        "windScale": 2.2369362921,
+        "windUnit": "mph",
+        "windString": "UnitMph",
+        "pressurePa": 100,
+        "pressureScale": 1,
+        "pressureUnit": "hPa"
+      },
+      "3": {
+        "key": "metric",
+        "fahrenheit": false,
+        "windScale": 1,
+        "windUnit": "ms",
+        "windString": "UnitMs",
+        "pressurePa": 133.322,
+        "pressureScale": 1,
+        "pressureUnit": "mmHg"
+      },
+      "4": {
+        "key": "metricKmh",
+        "fahrenheit": false,
+        "windScale": 3.6,
+        "windUnit": "kmh",
+        "windString": "UnitKmh",
+        "pressurePa": 100,
+        "pressureScale": 1,
+        "pressureUnit": "hPa"
+      },
+      "5": {
+        "key": "metricHpa",
+        "fahrenheit": false,
+        "windScale": 1,
+        "windUnit": "ms",
+        "windString": "UnitMs",
+        "pressurePa": 100,
+        "pressureScale": 1,
+        "pressureUnit": "hPa"
+      }
+    },
+    "dateFormats": {
+      "dmy": {
+        "monthFirst": false,
+        "separator": "dot",
+        "separatorString": "Dot"
+      },
+      "mdy": {
+        "monthFirst": true,
+        "separator": "slash",
+        "separatorString": "Slash"
+      }
+    }
   }
 }

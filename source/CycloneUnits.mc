@@ -6,12 +6,15 @@ import Toybox.System;
 class CycloneUnits {
     private var mCfg as CycloneConfig;
     private var mFahrenheit as Boolean = false;
-    private var mMph as Boolean = false;
-    private var mPressureMode as Number = 0;
+    private var mWindScale as Float = 1.0;
+    private var mWindUnit as String = "";
+    private var mPressurePa as Float = 1.0;
+    private var mPressureScale as Number = 1;
+    private var mMonthFirst as Boolean = false;
+    private var mDateSeparator as String = "";
 
     function initialize(cfg as CycloneConfig) {
         mCfg = cfg;
-        mPressureMode = cfg.ti("units", "metric");
         refresh();
     }
 
@@ -22,48 +25,62 @@ class CycloneUnits {
             mode = property as Number;
         }
 
-        if (mode == mCfg.ti("units", "us")) {
-            mFahrenheit = true;
-            mMph = true;
-            mPressureMode = mode;
-            return;
-        }
-        if (mode == mCfg.ti("units", "uk")) {
-            mFahrenheit = false;
-            mMph = true;
-            mPressureMode = mode;
-            return;
-        }
-        if (mode == mCfg.ti("units", "metric")) {
-            mFahrenheit = false;
-            mMph = false;
-            mPressureMode = mode;
+        var sets = mCfg.tdict("units", "sets");
+        var modeKey = integer(mode);
+        if (sets.hasKey(modeKey)) {
+            applySet(sets[modeKey] as Dictionary);
             return;
         }
 
-        mFahrenheit = false;
-        mMph = false;
-        mPressureMode = mCfg.ti("units", "metric");
+        var fahrenheit = false;
+        var statuteDistance = false;
         var settings = System.getDeviceSettings();
 
         if (settings has :temperatureUnits && settings.temperatureUnits != null) {
-            mFahrenheit = settings.temperatureUnits == System.UNIT_STATUTE;
+            fahrenheit = settings.temperatureUnits == System.UNIT_STATUTE;
         }
-
-        var statuteDistance = false;
         if (settings has :distanceUnits && settings.distanceUnits != null) {
             statuteDistance = settings.distanceUnits == System.UNIT_STATUTE;
         }
-        mMph = statuteDistance;
+        var mph = statuteDistance;
         if (settings has :paceUnits && settings.paceUnits != null) {
-            mMph = settings.paceUnits == System.UNIT_STATUTE;
+            mph = settings.paceUnits == System.UNIT_STATUTE;
         }
 
-        // Connect IQ does not expose the watch's pressure-unit preference.
-        if (statuteDistance || mMph) {
-            mPressureMode = mFahrenheit
-                ? mCfg.ti("units", "us") : mCfg.ti("units", "uk");
+        // Connect IQ does not expose pressure-unit or date-format preferences.
+        var setKey = mCfg.str("defaultMetricUnits");
+        if (statuteDistance || mph) {
+            setKey = integer(fahrenheit
+                    ? mCfg.ti("units", "us") : mCfg.ti("units", "uk"));
         }
+        applySet(sets[setKey] as Dictionary);
+        if (fahrenheit) {
+            mFahrenheit = true;
+        }
+    }
+
+    private function applySet(spec as Dictionary) as Void {
+        mFahrenheit = spec["fahrenheit"] as Boolean;
+        mWindScale = (spec["windScale"] as Numeric).toFloat();
+        mWindUnit = mCfg.str(spec["windUnit"] as String);
+        mPressurePa = (spec["pressurePa"] as Numeric).toFloat();
+        mPressureScale = (spec["pressureScale"] as Numeric).toNumber();
+
+        var fmtKey = mCfg.str("defaultDateFormat");
+        if (spec.hasKey("dateFormat") && spec["dateFormat"] != null) {
+            fmtKey = spec["dateFormat"] as String;
+        }
+        var formats = mCfg.tdict("units", "dateFormats");
+        var fmt = formats[fmtKey] as Dictionary;
+        mMonthFirst = fmt["monthFirst"] as Boolean;
+        mDateSeparator = mCfg.str(fmt["separator"] as String);
+    }
+
+    function date(month as Number, day as Number) as String {
+        var first = mMonthFirst ? month : day;
+        var second = mMonthFirst ? day : month;
+        var fmt = mCfg.ts("formats", "twoDigits");
+        return first.format(fmt) + mDateSeparator + second.format(fmt);
     }
 
     function temperature(celsius as Float) as String {
@@ -80,13 +97,9 @@ class CycloneUnits {
     function wind(metersPerSecond as Float?) as String {
         var result = mCfg.str("noData");
         if (metersPerSecond != null) {
-            var value = metersPerSecond;
-            if (mMph) {
-                value *= mCfg.tf("units", "mphPerMs");
-            }
-            result = integer(Math.round(value).toNumber());
+            result = integer(Math.round(metersPerSecond * mWindScale).toNumber());
         }
-        return result + mCfg.str("space") + mCfg.str(mMph ? "mph" : "ms");
+        return result + mCfg.str("space") + mWindUnit;
     }
 
     function pressure(mmHg as Float) as String {
@@ -97,21 +110,9 @@ class CycloneUnits {
         return formatPressure(mmHg, true);
     }
 
-    private function pressureScale() as Number {
-        if (mPressureMode == mCfg.ti("units", "us")) {
-            return mCfg.ti("units", "inHgScale");
-        }
-        return 1;
-    }
-
     function roundedPressure(mmHg as Float) as Number {
-        var value = mmHg;
-        if (mPressureMode == mCfg.ti("units", "us")) {
-            value = mmHg * mCfg.tf("pressure", "paPerMmHg") / mCfg.tf("units", "paPerInHg");
-        } else if (mPressureMode == mCfg.ti("units", "uk")) {
-            value = mmHg * mCfg.tf("pressure", "paPerMmHg") / mCfg.tf("units", "paPerHpa");
-        }
-        return Math.round(value * pressureScale()).toNumber();
+        var value = mmHg * mCfg.tf("pressure", "paPerMmHg") / mPressurePa;
+        return Math.round(value * mPressureScale).toNumber();
     }
 
     function pressureState(delta as Float?) as Dictionary {
@@ -122,12 +123,12 @@ class CycloneUnits {
     }
 
     private function formatPressure(mmHg as Float, signed as Boolean) as String {
-        var scale = pressureScale();
         var scaled = roundedPressure(mmHg);
         var absolute = scaled.abs();
-        var result = integer(absolute / scale);
-        if (scale > 1) {
-            result += mCfg.str("dot") + (absolute % scale).format(mCfg.ts("formats", "twoDigits"));
+        var result = integer(absolute / mPressureScale);
+        if (mPressureScale > 1) {
+            var frac = absolute % mPressureScale;
+            result += mCfg.str("dot") + frac.format(mCfg.ts("formats", "twoDigits"));
         }
         if (scaled < 0) {
             return mCfg.str("minus") + result;

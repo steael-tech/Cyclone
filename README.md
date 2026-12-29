@@ -191,23 +191,25 @@ If the watch uses another language, the watch face displays English.
 
 ## Units of measure
 
-| Mode | Temperature | Wind | Pressure |
-|---|---|---|---|
-| Metric | °C | m/s | mmHg |
-| United States | °F | mph | inHg |
-| United Kingdom | °C | mph | hPa |
+| Mode | Temperature | Wind | Pressure | Date |
+|---|---|---|---|---|
+| Metric (km/h, hPa) | °C | km/h | hPa | DD.MM (MM/DD in JA/KO/ZH) |
+| Metric (m/s, hPa) | °C | m/s | hPa | DD.MM (MM/DD in JA/KO/ZH) |
+| Metric (m/s, mmHg) | °C | m/s | mmHg | DD.MM (MM/DD in JA/KO/ZH) |
+| United States | °F | mph | inHg | MM/DD |
+| United Kingdom | °C | mph | hPa | DD.MM (MM/DD in JA/KO/ZH) |
 
-By default, the watch face uses **Automatic** mode and reads the watch's temperature and speed settings, independently of the language.
+By default, the watch face uses **Automatic** mode and reads the watch's temperature and speed settings.
 
-Garmin Connect IQ does not provide the watch's pressure-unit setting. If distance or speed is set to statute units, pressure is shown in inHg when temperature is in Fahrenheit, and in hPa when temperature is in Celsius. Otherwise, pressure is shown in mmHg.
+Garmin Connect IQ does not provide the watch's pressure-unit or date-format settings. If distance or speed is set to statute units, Cyclone uses United States units (°F, mph, inHg, MM/DD) when temperature is in Fahrenheit, and United Kingdom units (°C, mph, hPa) when temperature is in Celsius. For metric watch settings, Cyclone selects the regional default by system language: °C, m/s, mmHg for Russian; °C, m/s, hPa (with MM/DD) for Japanese, Korean, and Simplified Chinese; and °C, km/h, hPa for English and all other languages.
 
-To choose a fixed set, open the watch face settings in Garmin Connect or the Connect IQ app and select **Units of measure**: Automatic, United States, United Kingdom, or Metric. Availability of these settings for a manually installed watch face depends on Garmin's apps.
+To choose a fixed set, open the watch face settings in Garmin Connect or the Connect IQ app and select **Units of measure**: Automatic, United States, United Kingdom, Metric (°C, m/s, mmHg), Metric (°C, km/h, hPa), or Metric (°C, m/s, hPa). Availability of these settings for a manually installed watch face depends on Garmin's apps.
 
 Temperature is shown with a degree sign, pressure without a unit label, and wind speed always with its unit.
 
 <img src="docs/images/eng-main.png" width="240" alt="Metric units"> <img src="docs/images/us-main.png" width="240" alt="United States units"> <img src="docs/images/uk-main.png" width="240" alt="United Kingdom units">
 
-*From left to right: metric, United States, United Kingdom.*
+*From left to right: metric (°C, km/h, hPa), United States, United Kingdom.*
 
 ## Supported watches
 

@@ -27,7 +27,7 @@
         "file": "font_metric_md",
         "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
         "size": 30,
-        "chars": "0123456789.%-+° AMP",
+        "chars": "0123456789.%-+° AMP/",
         "bold": false
       },
       "sm": {
@@ -40,7 +40,8 @@
         "localizedStringPrefixes": [
           "UnitMs",
           "TrendPrefix",
-          "UnitMph"
+          "UnitMph",
+          "UnitKmh"
         ]
       },
       "cardinal": {
@@ -63,7 +64,7 @@
         "file": "font_aod_info",
         "family": "Barlow Semi Condensed/BarlowSemiCondensed-Regular.ttf",
         "size": 38,
-        "chars": "0123456789.- ·AMP",
+        "chars": "0123456789.- ·AMP/",
         "bold": false
       },
       "aodTimeMedium": {
@@ -110,6 +111,20 @@
         "bold": true,
         "captionMode": "aod",
         "defaultString": "DefaultCaption"
+      },
+      "smCompact": {
+        "file": "font_label_sm_compact",
+        "family": "Roboto Condensed/RobotoCondensed-VariableFont_wght.ttf",
+        "size": 20,
+        "chars": "0123456789- ",
+        "weight": 400,
+        "bold": false,
+        "localizedStringPrefixes": [
+          "UnitMs",
+          "UnitMph",
+          "UnitKmh"
+        ],
+        "id": "FontLabelSmCompact"
       }
     },
     "atlasWidth": 512,

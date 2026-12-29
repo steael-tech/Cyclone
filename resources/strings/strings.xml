@@ -42,4 +42,10 @@
     <string id="HideCaptionTitle" scope="settings">Hide text</string>
     <string id="HideCaptionPrompt" scope="settings">Applies to the main and dimmed screens.</string>
     <string id="LabelFontAlternate">0</string>
+    <string id="Slash" translatable="false">/</string>
+    <string id="UnitKmh">km/h</string>
+    <string id="UnitsMetricKmh" scope="settings">Metric (°C, km/h, hPa)</string>
+    <string id="UnitsMetricHpa" scope="settings">Metric (°C, m/s, hPa)</string>
+    <string id="DefaultMetricUnits">4</string>
+    <string id="DefaultDateFormat">dmy</string>
 </strings>

@@ -1,7 +1,7 @@
 info face="RobotoCondensed-VariableFont_wght" size=29 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
 common lineHeight=34 base=27 scaleW=512 scaleH=27 pages=1 packed=0 alphaChnl=0 redChnl=4 greenChnl=4 blueChnl=4
 page id=0 file="font_label_sm.png"
-chars count=28
+chars count=30
 char id=48 x=2 y=2 width=12 height=21 xoffset=1 yoffset=6 xadvance=14 page=0 chnl=15
 char id=49 x=16 y=2 width=8 height=21 xoffset=2 yoffset=6 xadvance=14 page=0 chnl=15
 char id=50 x=26 y=2 width=13 height=21 xoffset=1 yoffset=6 xadvance=14 page=0 chnl=15
@@ -27,6 +27,8 @@ char id=72 x=275 y=2 width=14 height=21 xoffset=2 yoffset=6 xadvance=18 page=0 c
 char id=103 x=291 y=2 width=12 height=22 xoffset=1 yoffset=11 xadvance=14 page=0 chnl=15
 char id=104 x=305 y=2 width=12 height=22 xoffset=1 yoffset=5 xadvance=14 page=0 chnl=15
 char id=58 x=319 y=2 width=5 height=17 xoffset=1 yoffset=10 xadvance=7 page=0 chnl=15
-char id=1084 x=326 y=2 width=15 height=16 xoffset=2 yoffset=11 xadvance=19 page=0 chnl=15
-char id=1089 x=343 y=2 width=12 height=16 xoffset=1 yoffset=11 xadvance=13 page=0 chnl=15
-char id=1095 x=357 y=2 width=11 height=17 xoffset=1 yoffset=10 xadvance=14 page=0 chnl=15
+char id=107 x=326 y=2 width=12 height=22 xoffset=1 yoffset=5 xadvance=13 page=0 chnl=15
+char id=1084 x=340 y=2 width=15 height=16 xoffset=2 yoffset=11 xadvance=19 page=0 chnl=15
+char id=1089 x=357 y=2 width=12 height=16 xoffset=1 yoffset=11 xadvance=13 page=0 chnl=15
+char id=1095 x=371 y=2 width=11 height=17 xoffset=1 yoffset=10 xadvance=14 page=0 chnl=15
+char id=1082 x=384 y=2 width=12 height=16 xoffset=2 yoffset=11 xadvance=14 page=0 chnl=15

@@ -27,4 +27,9 @@
     <string id="HideCaptionTitle" scope="settings">Ocultar texto</string>
     <string id="HideCaptionPrompt" scope="settings">Ecrã principal e ecrã escurecido.</string>
     <string id="LabelFontAlternate">0</string>
+    <string id="UnitKmh">km/h</string>
+    <string id="UnitsMetricKmh" scope="settings">Métrico (°C, km/h, hPa)</string>
+    <string id="UnitsMetricHpa" scope="settings">Métrico (°C, m/s, hPa)</string>
+    <string id="DefaultMetricUnits">4</string>
+    <string id="DefaultDateFormat">dmy</string>
 </strings>

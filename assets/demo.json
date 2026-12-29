@@ -27,8 +27,12 @@
       "watch": "rus",
       "name": "Русский",
       "readme": "README.ru.md",
-      "pressureUnit": "мм рт. ст.",
-      "millimeters": "мм"
+      "millimeters": "мм",
+      "pressureUnits": {
+        "mmHg": "мм рт. ст.",
+        "hPa": "гПа",
+        "inHg": "дюймы рт. ст."
+      }
     },
     "ja": {
       "watch": "jpn",
@@ -83,7 +87,7 @@
     }
   ],
   "defaults": {
-    "units": "metric",
+    "units": "metricKmh",
     "aod": false,
     "h24": true,
     "wind": 5,
@@ -98,6 +102,8 @@
     "missing": false
   },
   "units": [
+    "metricKmh",
+    "metricHpa",
     "metric",
     "us",
     "uk"
@@ -147,11 +153,6 @@
     "CardinalS",
     "CardinalW"
   ],
-  "pressureUnits": {
-    "us": "inHg",
-    "uk": "hPa",
-    "metric": "mmHg"
-  },
   "temperatureUnits": {
     "us": "F",
     "metric": "C"

@@ -27,4 +27,9 @@
     <string id="HideCaptionTitle" scope="settings">Скрыть надпись</string>
     <string id="HideCaptionPrompt" scope="settings">Для основного и затемнённого экранов.</string>
     <string id="LabelFontAlternate">0</string>
+    <string id="UnitKmh">км/ч</string>
+    <string id="UnitsMetricKmh" scope="settings">Метрические (°C, км/ч, гПа)</string>
+    <string id="UnitsMetricHpa" scope="settings">Метрические (°C, м/с, гПа)</string>
+    <string id="DefaultMetricUnits">3</string>
+    <string id="DefaultDateFormat">dmy</string>
 </strings>

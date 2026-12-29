@@ -191,23 +191,25 @@ Garmin 공식 안내: [epix (Gen 2) 설명서](https://www8.garmin.com/manuals/w
 
 ## 측정 단위
 
-| 모드 | 기온 | 바람 | 기압 |
-|---|---|---|---|
-| 미터법 | °C | m/s | mmHg |
-| 미국 | °F | mph | inHg |
-| 영국 | °C | mph | hPa |
+| 모드 | 기온 | 풍속 | 기압 | 날짜 |
+|---|---|---|---|---|
+| 미터법(km/h, hPa) | °C | km/h | hPa | DD.MM(JA/KO/ZH는 MM/DD) |
+| 미터법(m/s, hPa) | °C | m/s | hPa | DD.MM(JA/KO/ZH는 MM/DD) |
+| 미터법(m/s, mmHg) | °C | m/s | mmHg | DD.MM(JA/KO/ZH는 MM/DD) |
+| 미국 | °F | mph | inHg | MM/DD |
+| 영국 | °C | mph | hPa | DD.MM(JA/KO/ZH는 MM/DD) |
 
-기본적으로 워치 페이스는 **자동** 모드를 사용하며 언어와 관계없이 워치의 기온 및 속도 설정을 읽습니다.
+기본값은 **자동** 모드이며 워치의 기온 및 속도 설정을 따릅니다.
 
-Garmin Connect IQ는 워치의 기압 단위 설정을 제공하지 않습니다. 거리 또는 속도가 야드파운드법으로 설정된 경우, 기온이 화씨이면 기압이 inHg로, 섭씨이면 hPa로 표시됩니다. 그 외의 경우 기압은 mmHg로 표시됩니다.
+Garmin Connect IQ는 워치의 기압 단위와 날짜 형식 설정을 제공하지 않습니다. 거리나 속도가 야드파운드법이면 화씨일 때 미국 단위(°F, mph, inHg, MM/DD), 섭씨일 때 영국 단위(°C, mph, hPa)를 사용합니다. 미터법 설정에서는 시스템 언어에 따라 자동 선택됩니다: 한국어·일본어·중국어 간체는 °C, m/s, hPa(날짜 MM/DD), 러시아어는 °C, m/s, mmHg, 영어 및 기타 언어는 °C, km/h, hPa입니다.
 
-고정 단위를 선택하려면 Garmin Connect 또는 Connect IQ 앱에서 워치 페이스 설정을 열고 **측정 단위**에서 자동, 미국, 영국 또는 미터법을 선택합니다. 수동으로 설치한 워치 페이스에서 이 설정을 사용할 수 있는지는 Garmin 앱에 따라 다릅니다.
+원하는 단위를 고정하려면 Garmin Connect 또는 Connect IQ 앱에서 워치 페이스 설정을 열고 **측정 단위**를 선택하세요. 수동 설치 시 설정 지원 여부는 Garmin 앱에 따라 다릅니다.
 
-기온은 도 기호와 함께 표시되고 기압은 단위 없이 표시됩니다. 풍속은 항상 단위와 함께 표시됩니다.
+기온은 도 기호와 함께, 기압은 단위 표시 없이, 풍속은 항상 단위와 함께 표시됩니다.
 
 <img src="docs/images/eng-main.png" width="240" alt="미터법 단위"> <img src="docs/images/us-main.png" width="240" alt="미국 단위"> <img src="docs/images/uk-main.png" width="240" alt="영국 단위">
 
-*왼쪽부터 오른쪽으로: 미터법, 미국, 영국.*
+*왼쪽부터: 미터법(°C, km/h, hPa), 미국, 영국.*
 
 ## 지원되는 워치
 

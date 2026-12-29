@@ -191,23 +191,25 @@ Si el reloj utiliza otro idioma, la esfera se muestra en inglés.
 
 ## Unidades de medida
 
-| Modo | Temperatura | Viento | Presión |
-|---|---|---|---|
-| Métrico | °C | m/s | mmHg |
-| Estados Unidos | °F | mph | inHg |
-| Reino Unido | °C | mph | hPa |
+| Modo | Temperatura | Viento | Presión | Fecha |
+|---|---|---|---|---|
+| Métrico (km/h, hPa) | °C | km/h | hPa | DD.MM (MM/DD en JA/KO/ZH) |
+| Métrico (m/s, hPa) | °C | m/s | hPa | DD.MM (MM/DD en JA/KO/ZH) |
+| Métrico (m/s, mmHg) | °C | m/s | mmHg | DD.MM (MM/DD en JA/KO/ZH) |
+| Estados Unidos | °F | mph | inHg | MM/DD |
+| Reino Unido | °C | mph | hPa | DD.MM (MM/DD en JA/KO/ZH) |
 
-De forma predeterminada, la esfera utiliza el modo **Automático** y lee los ajustes de temperatura y velocidad del reloj, independientemente del idioma.
+De forma predeterminada, la esfera usa el modo **Automático** y lee los ajustes de temperatura y velocidad del reloj.
 
-Garmin Connect IQ no proporciona el ajuste de la unidad de presión del reloj. Si la distancia o la velocidad están configuradas en unidades imperiales, la presión se muestra en inHg cuando la temperatura está en Fahrenheit y en hPa cuando está en Celsius. En los demás casos, la presión se muestra en mmHg.
+Garmin Connect IQ no proporciona la unidad de presión ni el formato de fecha del reloj. Si la distancia o la velocidad están en unidades imperiales, Cyclone usa unidades de Estados Unidos (°F, mph, inHg, MM/DD) con Fahrenheit y del Reino Unido (°C, mph, hPa) con Celsius. Para ajustes métricos, Cyclone elige la configuración regional según el idioma del sistema: °C, m/s, mmHg para ruso; °C, m/s, hPa (con MM/DD) para japonés, coreano y chino simplificado; y °C, km/h, hPa para español, inglés y el resto de idiomas.
 
-Para elegir un conjunto fijo, abre los ajustes de la esfera en Garmin Connect o en la aplicación Connect IQ y selecciona **Unidades de medida**: Automático, Estados Unidos, Reino Unido o Métrico. La disponibilidad de estos ajustes para una esfera instalada manualmente depende de las aplicaciones de Garmin.
+Para fijar un conjunto, abre los ajustes de la esfera en Garmin Connect o en la app Connect IQ y elige **Unidades de medida**. Su disponibilidad en instalaciones manuales depende de las apps de Garmin.
 
-La temperatura se muestra con el símbolo de grado, la presión sin unidad y la velocidad del viento siempre con su unidad.
+La temperatura se muestra con el signo de grado, la presión sin etiqueta de unidad y el viento siempre con su unidad.
 
 <img src="docs/images/eng-main.png" width="240" alt="Unidades métricas"> <img src="docs/images/us-main.png" width="240" alt="Unidades de Estados Unidos"> <img src="docs/images/uk-main.png" width="240" alt="Unidades del Reino Unido">
 
-*De izquierda a derecha: métrico, Estados Unidos, Reino Unido.*
+*De izquierda a derecha: métrico (°C, km/h, hPa), Estados Unidos, Reino Unido.*
 
 ## Relojes compatibles
 

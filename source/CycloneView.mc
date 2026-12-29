@@ -76,6 +76,8 @@ class CycloneView extends WatchUi.WatchFace {
                 [Rez.Fonts.FontLabelSmJpn, Rez.Fonts.FontLabelSmKor,
                  Rez.Fonts.FontLabelSmZhs] as Array<Lang.ResourceId>,
                 Rez.Strings.LabelFontAlternate);
+        mFonts["smCompact"] =
+                WatchUi.loadResource(Rez.Fonts.FontLabelSmCompact) as Graphics.FontType;
         mFonts["cardinal"] = loadFont(Rez.Fonts.FontCardinal,
                 [Rez.Fonts.FontCardinalRus, Rez.Fonts.FontCardinalJpn,
                  Rez.Fonts.FontCardinalKor, Rez.Fonts.FontCardinalZhs]
@@ -280,7 +282,7 @@ class CycloneView extends WatchUi.WatchFace {
         return v.format(mCfg.ts("formats", "twoDigits"));
     }
     private function dateText(info as Gregorian.Info) as String {
-        return two(info.day as Number) + mCfg.str("dot") + two(info.month as Number);
+        return mUnits.date(info.month as Number, info.day as Number);
     }
 
     private function angle(deg as Float) as Float {
@@ -581,17 +583,26 @@ class CycloneView extends WatchUi.WatchFace {
         var speed = weatherInfo[:windSpeed] as Float?;
         var windColor = mCfg.resolveWindColor(speed);
         var windText = mUnits.wind(speed);
+        var windFont = "sm";
         var wy = y("weather", "windY");
         if (speed != null) {
             var dot = size("weather", "dotRadius");
             var dotSpace = dot + dot + px(mCfg.lf("weather", "dotGap"));
-            var total = dotSpace + widthOf(dc, windText, "sm");
+            var total = dotSpace + widthOf(dc, windText, windFont);
+            if (total > available) {
+                windFont = "smCompact";
+                total = dotSpace + widthOf(dc, windText, windFont);
+            }
             var ws = wx - total / 2;
             ink(dc, windColor);
             dc.fillCircle(ws + dot, wy, dot);
-            text(dc, ws + dotSpace, wy, "sm", windText, windColor, Graphics.TEXT_JUSTIFY_LEFT);
+            text(dc, ws + dotSpace, wy, windFont, windText, windColor,
+                    Graphics.TEXT_JUSTIFY_LEFT);
         } else {
-            center(dc, wx, wy, "sm", windText, windColor);
+            if (widthOf(dc, windText, windFont) > available) {
+                windFont = "smCompact";
+            }
+            center(dc, wx, wy, windFont, windText, windColor);
         }
 
         drawPressure(dc, pressureInfo);

@@ -191,23 +191,25 @@ Wenn die Uhr eine andere Sprache verwendet, wird das Zifferblatt auf Englisch an
 
 ## Maßeinheiten
 
-| Modus | Temperatur | Wind | Luftdruck |
-|---|---|---|---|
-| Metrisch | °C | m/s | mmHg |
-| USA | °F | mph | inHg |
-| Vereinigtes Königreich | °C | mph | hPa |
+| Modus | Temperatur | Wind | Luftdruck | Datum |
+|---|---|---|---|---|
+| Metrisch (km/h, hPa) | °C | km/h | hPa | TT.MM (MM/TT für JA/KO/ZH) |
+| Metrisch (m/s, hPa) | °C | m/s | hPa | TT.MM (MM/TT für JA/KO/ZH) |
+| Metrisch (m/s, mmHg) | °C | m/s | mmHg | TT.MM (MM/TT für JA/KO/ZH) |
+| USA | °F | mph | inHg | MM/TT |
+| Vereinigtes Königreich | °C | mph | hPa | TT.MM (MM/TT für JA/KO/ZH) |
 
-Standardmäßig verwendet das Zifferblatt den Modus **Automatisch** und liest die Einstellungen der Uhr für Temperatur und Geschwindigkeit unabhängig von der Sprache.
+Standardmäßig verwendet das Zifferblatt den Modus **Automatisch** und liest die Temperatur- und Geschwindigkeitseinstellungen der Uhr aus.
 
-Garmin Connect IQ stellt die Einstellung der Druckeinheit der Uhr nicht bereit. Wenn Entfernung oder Geschwindigkeit auf angloamerikanische Einheiten eingestellt ist, wird der Luftdruck bei Fahrenheit in inHg und bei Celsius in hPa angezeigt. Andernfalls wird der Luftdruck in mmHg angezeigt.
+Garmin Connect IQ stellt keine Einstellungen für Druckeinheiten oder das Datumsformat bereit. Bei imperialen Distanz- oder Geschwindigkeitseinheiten verwendet Cyclone US-Einheiten (°F, mph, inHg, MM/TT) bei Fahrenheit und britische Einheiten (°C, mph, hPa) bei Celsius. Bei metrischen Uhreneinstellungen richtet sich die Auswahl nach der Systemsprache: °C, m/s, mmHg für Russisch; °C, m/s, hPa (mit MM/TT) für Japanisch, Koreanisch und vereinfachtes Chinesisch; °C, km/h, hPa für Deutsch, Englisch und alle übrigen Sprachen.
 
-Um einen festen Satz zu wählen, öffnen Sie die Einstellungen des Zifferblatts in Garmin Connect oder in der Connect-IQ-App und wählen Sie **Maßeinheiten**: Automatisch, USA, Vereinigtes Königreich oder Metrisch. Ob diese Einstellungen bei einem manuell installierten Zifferblatt verfügbar sind, hängt von den Garmin-Apps ab.
+Um einen festen Satz festzulegen, öffnen Sie die Zifferblatteinstellungen in Garmin Connect oder der Connect IQ App und wählen Sie **Maßeinheiten**. Die Verfügbarkeit bei manueller Installation hängt von den Garmin-Apps ab.
 
-Die Temperatur wird mit einem Gradzeichen angezeigt, der Luftdruck ohne Einheit und die Windgeschwindigkeit immer mit ihrer Einheit.
+Die Temperatur wird mit Gradzeichen, der Luftdruck ohne Einheitsangabe und die Windgeschwindigkeit immer mit Einheit angezeigt.
 
 <img src="docs/images/eng-main.png" width="240" alt="Metrische Einheiten"> <img src="docs/images/us-main.png" width="240" alt="US-Einheiten"> <img src="docs/images/uk-main.png" width="240" alt="Britische Einheiten">
 
-*Von links nach rechts: metrisch, USA, Vereinigtes Königreich.*
+*Von links nach rechts: Metrisch (°C, km/h, hPa), USA, Vereinigtes Königreich.*
 
 ## Unterstützte Uhren
 

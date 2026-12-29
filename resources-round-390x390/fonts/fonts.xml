@@ -4,6 +4,7 @@
     <font id="FontMetricLg" filename="font_metric_lg.fnt" antialias="true"/>
     <font id="FontMetricMd" filename="font_metric_md.fnt" antialias="true"/>
     <font id="FontLabelSm" filename="font_label_sm.fnt" antialias="true"/>
+    <font id="FontLabelSmCompact" filename="font_label_sm_compact.fnt" antialias="true"/>
     <font id="FontCardinal" filename="font_cardinal.fnt" antialias="true"/>
     <font id="FontAodTime" filename="font_aod_time.fnt" antialias="true"/>
     <font id="FontAodTimeMedium" filename="font_aod_time_medium.fnt" antialias="true"/>
@@ -11,10 +12,10 @@
     <font id="FontAodTimeWidest" filename="font_aod_time_widest.fnt" antialias="true"/>
     <font id="FontAodInfo" filename="font_aod_info.fnt" antialias="true"/>
     <font id="FontWeekday" filename="font_weekday.fnt" antialias="true"/>
-    <font id="FontCardinalRus" filename="font_cardinal_rus.fnt" antialias="true"/>
-    <font id="FontWeekdayPor" filename="font_weekday_por.fnt" antialias="true"/>
     <font id="FontCaptionMain" filename="font_caption_main.fnt" antialias="true"/>
     <font id="FontCaptionAod" filename="font_caption_aod.fnt" antialias="true"/>
+    <font id="FontCardinalRus" filename="font_cardinal_rus.fnt" antialias="true"/>
+    <font id="FontWeekdayPor" filename="font_weekday_por.fnt" antialias="true"/>
     <font id="FontCardinalJpn" filename="font_cardinal_jpn.fnt" antialias="true"/>
     <font id="FontWeekdayJpn" filename="font_weekday_jpn.fnt" antialias="true"/>
     <font id="FontLabelSmJpn" filename="font_label_sm_jpn.fnt" antialias="true"/>

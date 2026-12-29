@@ -27,4 +27,9 @@
     <string id="CardinalFontAlternate">2</string>
     <string id="WeekdayFontAlternate">2</string>
     <string id="LabelFontAlternate">1</string>
+    <string id="UnitKmh">km/h</string>
+    <string id="UnitsMetricKmh" scope="settings">メートル法（°C、km/h、hPa）</string>
+    <string id="UnitsMetricHpa" scope="settings">メートル法（°C、m/s、hPa）</string>
+    <string id="DefaultMetricUnits">5</string>
+    <string id="DefaultDateFormat">mdy</string>
 </strings>

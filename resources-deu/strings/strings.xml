@@ -27,4 +27,9 @@
     <string id="HideCaptionTitle" scope="settings">Text ausblenden</string>
     <string id="HideCaptionPrompt" scope="settings">Gilt für beide Bildschirmansichten.</string>
     <string id="LabelFontAlternate">0</string>
+    <string id="UnitKmh">km/h</string>
+    <string id="UnitsMetricKmh" scope="settings">Metrisch (°C, km/h, hPa)</string>
+    <string id="UnitsMetricHpa" scope="settings">Metrisch (°C, m/s, hPa)</string>
+    <string id="DefaultMetricUnits">4</string>
+    <string id="DefaultDateFormat">dmy</string>
 </strings>

@@ -89,8 +89,13 @@
     const angle = deg => (deg - QUARTER) * Math.PI / HALF_CIRCLE;
     const polar = (a, r) => [c + Math.round(Math.cos(a) * r), c + Math.round(Math.sin(a) * r)];
 
+    const unitSet = Object.values(T.units.sets).find(item => item.key === state.units)
+      || T.units.sets[str.DefaultMetricUnits];
+    const dateFmt = T.units.dateFormats[unitSet.dateFormat || str.DefaultDateFormat];
     const missing = str.NoData;
-    const date = two(now.getDate()) + str.Dot + two(now.getMonth() + 1);
+    const firstDate = dateFmt.monthFirst ? now.getMonth() + 1 : now.getDate();
+    const secondDate = dateFmt.monthFirst ? now.getDate() : now.getMonth() + 1;
+    const date = two(firstDate) + str[dateFmt.separatorString] + two(secondDate);
     let hour = now.getHours();
     let hours = two(hour);
     if (!state.h24) {
@@ -101,22 +106,13 @@
     const period = state.h24 ? F.empty
       : (now.getHours() < T.time.hoursHalfDay ? str.TimeAm : str.TimePm);
 
-    function pressureScale() {
-      return state.units === 'us' ? T.units.inHgScale : 1;
-    }
-
     function roundedPressure(v) {
-      let value = v;
-      if (state.units === 'us') {
-        value = v * T.pressure.paPerMmHg / T.units.paPerInHg;
-      } else if (state.units === 'uk') {
-        value = v * T.pressure.paPerMmHg / T.units.paPerHpa;
-      }
-      return round(value * pressureScale());
+      const value = v * T.pressure.paPerMmHg / unitSet.pressurePa;
+      return round(value * unitSet.pressureScale);
     }
 
     function pressure(v, signed = false) {
-      const scale = pressureScale();
+      const scale = unitSet.pressureScale;
       const scaled = roundedPressure(v), abs = Math.abs(scaled);
       let result = String(Math.trunc(abs / scale));
       if (scale > 1) result += str.Dot + two(abs % scale);
@@ -373,7 +369,7 @@
     let tempText = missing;
     if (!state.missing) {
       icon(state.weather, wx, X('weather', 'iconY'), X('weather', 'iconSize'));
-      if (state.units === 'us') {
+      if (unitSet.fahrenheit) {
         tempText = round(state.temp * T.units.fahrenheitScale + T.units.fahrenheitOffset)
           + str.DegreeSign;
       } else {
@@ -386,16 +382,25 @@
     center(wx, X('weather', 'valueY'), width(tempText, 'lg') > available ? 'md' : 'lg',
       tempText, 'white');
 
-    const unit = state.units === 'metric' ? str.UnitMs : str.UnitMph;
-    const speed = state.units === 'metric' ? state.wind : state.wind * T.units.mphPerMs;
+    const unit = str[unitSet.windString];
+    const speed = state.wind * unitSet.windScale;
     const windText = (state.missing ? missing : String(round(speed))) + str.Space + unit;
+    let windFont = 'sm';
     const wy = X('weather', 'windY');
     if (!state.missing) {
       const dot = X('weather', 'dotRadius'), dotSpace = dot * 2 + X('weather', 'dotGap');
-      const ws = wx - Math.trunc((dotSpace + width(windText, 'sm')) / 2);
+      let total = dotSpace + width(windText, windFont);
+      if (total > available) {
+        windFont = 'smCompact';
+        total = dotSpace + width(windText, windFont);
+      }
+      const ws = wx - Math.trunc(total / 2);
       ink(windColor); circle(ws + dot, wy, dot);
-      text(ws + dotSpace, wy, 'sm', windText, windColor);
-    } else center(wx, wy, 'sm', windText, windColor);
+      text(ws + dotSpace, wy, windFont, windText, windColor);
+    } else {
+      if (width(windText, windFont) > available) windFont = 'smCompact';
+      center(wx, wy, windFont, windText, windColor);
+    }
 
     const P = L.pressure, cx = p(P.x), hy = p(P.headerY), ah = p(P.arrowHalf);
     const delta = state.missing ? null : state.delta;

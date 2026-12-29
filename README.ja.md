@@ -191,23 +191,25 @@ Garmin公式の説明：[epix (Gen 2) マニュアル](https://www8.garmin.com/m
 
 ## 測定単位
 
-| モード | 気温 | 風 | 気圧 |
-|---|---|---|---|
-| メートル法 | °C | m/s | mmHg |
-| 米国 | °F | mph | inHg |
-| 英国 | °C | mph | hPa |
+| モード | 気温 | 風速 | 気圧 | 日付 |
+|---|---|---|---|---|
+| メートル法（km/h、hPa） | °C | km/h | hPa | DD.MM（JA/KO/ZHはMM/DD） |
+| メートル法（m/s、hPa） | °C | m/s | hPa | DD.MM（JA/KO/ZHはMM/DD） |
+| メートル法（m/s、mmHg） | °C | m/s | mmHg | DD.MM（JA/KO/ZHはMM/DD） |
+| 米国 | °F | mph | inHg | MM/DD |
+| 英国 | °C | mph | hPa | DD.MM（JA/KO/ZHはMM/DD） |
 
-初期設定では **自動** モードが使用され、言語に関係なくウォッチの気温と速度の設定が読み取られます。
+初期設定では**自動**モードになり、ウォッチの気温と速度の設定を読み取ります。
 
-Garmin Connect IQは、ウォッチの気圧単位の設定を提供しません。距離または速度がヤード・ポンド法に設定されている場合、気温が華氏なら気圧はinHg、摂氏ならhPaで表示されます。それ以外の場合、気圧はmmHgで表示されます。
+Garmin Connect IQではウォッチの気圧単位や日付形式の設定を取得できません。距離または速度がヤード・ポンド法の場合、気温が華氏なら米国単位（°F、mph、inHg、MM/DD）、摂氏なら英国単位（°C、mph、hPa）を使用します。メートル法の場合はシステム言語に応じて自動的に選択されます：日本語・韓国語・簡体字中国語は°C・m/s・hPa（日付はMM/DD）、ロシア語は°C・m/s・mmHg、英語およびその他の言語は°C・km/h・hPaです。
 
-固定の単位を選ぶには、Garmin ConnectまたはConnect IQアプリでウォッチフェイスの設定を開き、**測定単位** で自動、米国、英国、メートル法のいずれかを選択します。手動でインストールしたウォッチフェイスでこれらの設定を利用できるかどうかは、Garminのアプリによって異なります。
+固定の単位を選ぶには、Garmin ConnectまたはConnect IQアプリでウォッチフェイスの設定を開き、**測定単位**から選択してください。手動インストール時の設定の可否はGarminアプリに依存します。
 
-気温は度の記号付きで、気圧は単位なしで表示されます。風速は常に単位付きで表示されます。
+気温には度記号が付き、気圧は単位ラベルなし、風速は常に単位付きで表示されます。
 
-<img src="docs/images/eng-main.png" width="240" alt="メートル法"> <img src="docs/images/us-main.png" width="240" alt="米国の単位"> <img src="docs/images/uk-main.png" width="240" alt="英国の単位">
+<img src="docs/images/eng-main.png" width="240" alt="メートル法"> <img src="docs/images/us-main.png" width="240" alt="米国単位"> <img src="docs/images/uk-main.png" width="240" alt="英国単位">
 
-*左から右へ：メートル法、米国、英国。*
+*左から順に：メートル法（°C、km/h、hPa）、米国、英国。*
 
 ## 対応ウォッチ
 

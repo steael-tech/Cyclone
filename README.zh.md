@@ -191,23 +191,25 @@ Garmin 官方说明：[epix (Gen 2) 手册](https://www8.garmin.com/manuals/webh
 
 ## 计量单位
 
-| 模式 | 温度 | 风 | 气压 |
-|---|---|---|---|
-| 公制 | °C | m/s | mmHg |
-| 美国 | °F | mph | inHg |
-| 英国 | °C | mph | hPa |
+| 模式 | 温度 | 风速 | 气压 | 日期 |
+|---|---|---|---|---|
+| 公制（km/h、hPa） | °C | km/h | hPa | DD.MM（JA/KO/ZH 为 MM/DD） |
+| 公制（m/s、hPa） | °C | m/s | hPa | DD.MM（JA/KO/ZH 为 MM/DD） |
+| 公制（m/s、mmHg） | °C | m/s | mmHg | DD.MM（JA/KO/ZH 为 MM/DD） |
+| 美国 | °F | mph | inHg | MM/DD |
+| 英国 | °C | mph | hPa | DD.MM（JA/KO/ZH 为 MM/DD） |
 
-默认情况下，表盘使用 **自动** 模式，读取手表的温度和速度设置，与语言无关。
+默认情况下，表盘使用**自动**模式并读取手表的温度和速度设置。
 
-Garmin Connect IQ 不提供手表的气压单位设置。如果距离或速度设置为英制单位，温度使用华氏度时气压显示为 inHg，温度使用摄氏度时气压显示为 hPa。其他情况下，气压显示为 mmHg。
+Garmin Connect IQ 不提供手表的气压单位或日期格式设置。如果距离或速度设为英制单位，温度为华氏时使用美国单位（°F、mph、inHg、MM/DD），为摄氏时使用英国单位（°C、mph、hPa）。在公制手表设置下，将根据系统语言自动选择：简体中文、日语和韩语为 °C、m/s、hPa（日期为 MM/DD）；俄语为 °C、m/s、mmHg；英语及其他所有语言为 °C、km/h、hPa。
 
-如需选择固定的一组单位，请在 Garmin Connect 或 Connect IQ 应用中打开表盘设置，并在 **计量单位** 中选择自动、美国、英国或公制。手动安装的表盘能否使用这些设置，取决于 Garmin 应用。
+如需固定单位，请在 Garmin Connect 或 Connect IQ 应用中打开表盘设置并选择**计量单位**。手动安装表盘时是否支持设置取决于 Garmin 应用。
 
-温度显示时带有度数符号，气压不显示单位，风速始终带有单位。
+温度带有度数符号，气压不显示单位标签，风速始终带有单位。
 
 <img src="docs/images/eng-main.png" width="240" alt="公制单位"> <img src="docs/images/us-main.png" width="240" alt="美国单位"> <img src="docs/images/uk-main.png" width="240" alt="英国单位">
 
-*从左到右：公制、美国、英国。*
+*从左到右：公制（°C、km/h、hPa）、美国、英国。*
 
 ## 支持的手表
 

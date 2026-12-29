@@ -9,7 +9,14 @@
   let ui=Object.prototype.hasOwnProperty.call(CFG.languages,requested)
     ? requested : CFG.defaultLanguage;
   let plain = false, ready = false;
-  const defaults=()=>({...CFG.defaults,size:window.CYCLONE_DATA.referenceSize,lang:map[ui]});
+  const defaultUnits=lang=>{
+    const D=window.CYCLONE_DATA;
+    return D.thresholds.units.sets[D.strings[lang].DefaultMetricUnits].key;
+  };
+  const defaults=()=>({
+    ...CFG.defaults,size:window.CYCLONE_DATA.referenceSize,
+    lang:map[ui],units:defaultUnits(map[ui])
+  });
 
   function fillSelect(id,entries){
     $(id).replaceChildren(...entries.map(([value,label])=>{
@@ -52,7 +59,7 @@
       const b=document.createElement('button');
       b.textContent=names[k];
       b.setAttribute('aria-pressed',String(k===ui));
-      b.onclick=()=>{ui=k;state.lang=map[k];sync();translate();
+      b.onclick=()=>{ui=k;state.lang=map[k];state.units=defaultUnits(state.lang);sync();translate();
         const u=new URL(location.href);
         u.searchParams.set('lang',k);
         history.replaceState(null,F.empty,u);
@@ -75,18 +82,20 @@
     $('aodMode').setAttribute('aria-pressed',String(state.aod));
     $('view').textContent=plain?I[ui].wrist:I[ui].screen;
     $('stage').classList.toggle('plain',plain);
-    $('windOut').textContent=state.units==='metric'
-      ? state.wind+s.Space+s.UnitMs : Math.round(state.wind*T.units.mphPerMs)+s.Space+s.UnitMph;
+    const spec=Object.values(T.units.sets).find(item=>item.key===state.units)
+      ||T.units.sets[s.DefaultMetricUnits];
+    $('windOut').textContent=Math.round(state.wind*spec.windScale)+s.Space+s[spec.windString];
     $('bearingOut').textContent=state.bearing+s.DegreeSign;
-    $('tempOut').textContent=state.units==='us'
+    $('tempOut').textContent=spec.fahrenheit
       ? Math.round(state.temp*T.units.fahrenheitScale+T.units.fahrenheitOffset)
         +s.Space+s.DegreeSign+CFG.temperatureUnits.us
       : state.temp+s.Space+s.DegreeSign+CFG.temperatureUnits.metric;
     const pa=state.pressure*T.pressure.paPerMmHg;
-    const pressureValue=state.units==='us'?(pa/T.units.paPerInHg).toFixed(CFG.pressureDecimals)
-      :state.units==='uk'?Math.round(pa/T.units.paPerHpa):state.pressure;
-    const pressureUnit=state.units==='metric'&&CFG.languages[ui].pressureUnit
-      ? CFG.languages[ui].pressureUnit : CFG.pressureUnits[state.units];
+    const rawPress=pa/spec.pressurePa;
+    const pressureValue=spec.pressureScale>1
+      ? rawPress.toFixed(CFG.pressureDecimals) : Math.round(rawPress);
+    const localPress=language.pressureUnits&&language.pressureUnits[spec.pressureUnit];
+    const pressureUnit=localPress||spec.pressureUnit;
     $('pressureOut').textContent=pressureValue+s.Space+pressureUnit;
     $('batteryOut').textContent=state.battery+s.PercentSign;
     $('heartOut').textContent=state.heart;
